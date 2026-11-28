@@ -1,1 +1,3 @@
 The one person behind B9 Solutions today. The founder builds the product, releases it, signs the licences and answers the mailbox, which is why several processes in this model rest on a single actor.
+
+The B9 founder is assigned to seven business processes: Develop a feature, Describe the architecture, Publish the website, Release a version, Issue a licence by hand, Deliver a build by mail and Answer a support request. The last three are manual and are retired by the projects Customers, download and shop (delivery 2027-03-01) and Support automation (delivery 2027-12-01). The founder also uses ArchMeta, Licensing and the Build pipeline. Making this dependence visible is the purpose of the actor: it shows where the company cannot yet grow without help.

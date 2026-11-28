@@ -1,6 +1,52 @@
 {
   "entries": [
     {
+      "type": "page",
+      "path": "model/descriptions/introduction.md",
+      "title": "Introduction"
+    },
+    {
+      "type": "section",
+      "title": "The layers",
+      "children": [
+        {
+          "type": "page",
+          "path": "model/descriptions/layer-strategy.md",
+          "title": "Strategy"
+        },
+        {
+          "type": "page",
+          "path": "model/descriptions/layer-people.md",
+          "title": "People"
+        },
+        {
+          "type": "page",
+          "path": "model/descriptions/layer-business.md",
+          "title": "Business"
+        },
+        {
+          "type": "page",
+          "path": "model/descriptions/layer-business-objects.md",
+          "title": "Business objects"
+        },
+        {
+          "type": "page",
+          "path": "model/descriptions/layer-application.md",
+          "title": "Application"
+        },
+        {
+          "type": "page",
+          "path": "model/descriptions/layer-software.md",
+          "title": "Software"
+        },
+        {
+          "type": "page",
+          "path": "model/descriptions/layer-infrastructure.md",
+          "title": "Infrastructure"
+        }
+      ]
+    },
+    {
       "type": "section",
       "title": "Archmeta Business",
       "children": [
@@ -38,6 +84,16 @@
       "type": "section",
       "title": "Data",
       "children": [
+        {
+          "type": "page",
+          "path": "model/descriptions/website-data.md",
+          "title": "Website data"
+        },
+        {
+          "type": "page",
+          "path": "model/descriptions/repository-data.md",
+          "title": "Repository data"
+        },
         {
           "type": "view",
           "viewId": "repository-model"

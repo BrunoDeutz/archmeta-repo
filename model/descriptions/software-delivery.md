@@ -1,1 +1,3 @@
 Getting ArchMeta into a customer's hands. Today it is done by hand; the first project replaces it with a download.
+
+It is a business service that realizes the capability Sales and licensing and serves the Customer architect. Its recovery time objective is 020 Day. Deliver a build by mail realizes it today. The project Customers, download and shop (delivery 2027-03-01) retires that process and adds Onboard a customer, in which the customer downloads the build themselves. The service reflects a goal of the company: adopting ArchMeta must cost less than building one's own, so getting started must be quick.

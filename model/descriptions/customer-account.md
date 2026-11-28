@@ -1,1 +1,3 @@
 A customer's own space on archmeta.eu: sign-up, sign-in, and the place where downloads and licences are found. It arrives with the first project.
+
+It is a business service that the project Customers, download and shop adds, with delivery on 2027-03-01 and lifecycle future. It realizes the capability Web presence and serves the Customer architect, with a recovery time objective of 020 Day. The process Onboard a customer realizes it. It is what makes a Customer a known record, so that orders, invoices and licences belong to someone. Its processes are served by the application Account and sign-in.

@@ -1,1 +1,3 @@
-The person ArchMeta is made for: an enterprise or solution architect who describes their organisation in a repository, draws its views and publishes them for colleagues.
+The person ArchMeta is made for: an enterprise or solution architect who describes their organisation in a repository, draws its views and publishes them for colleagues. They are the buyer and the daily user, and they own the repository outright.
+
+Three business services serve them: Software delivery, Licence delivery and Support, and in the future Customer account and Licence purchase. They use the ArchMeta system through the Desktop launcher and the Viewer. The project Customers, download and shop (delivery 2027-03-01) lets them use an Account page and a Checkout page. The project Support automation (delivery 2027-12-01) lets them use a FAQ and a Support agent. One definition of this actor at every level keeps the business and system views in agreement.
