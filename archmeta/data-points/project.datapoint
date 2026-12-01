@@ -1,15 +1,15 @@
 data-point lifecycle {
-  description "Set by projects: future or deprecated"
-  hierarchy "Project"
+  description "Set by initiatives: future or deprecated"
+  hierarchy "Initiative"
   type lifecycle
 }
-data-point project {
-  description "The decided project that changed this last"
-  hierarchy "Project"
+data-point initiative {
+  description "The approved initiative that changed this last"
+  hierarchy "Initiative"
   type string
 }
-data-point project-date {
-  description "The delivery date of that project"
-  hierarchy "Project"
+data-point initiative-date {
+  description "The delivery date of that initiative"
+  hierarchy "Initiative"
   type date
 }

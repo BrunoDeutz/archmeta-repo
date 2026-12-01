@@ -172,7 +172,7 @@ relationship cloud-account-hosts-key-management {
   type "infra:hosts"
 }
 
-project customers-download-and-shop {
+initiative customers-download-and-shop {
   element identity {
     type "infra:identity"
     displayName "Identity"
@@ -180,8 +180,8 @@ project customers-download-and-shop {
     data-points {
       RTA "030 Minutes"
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -192,8 +192,8 @@ project customers-download-and-shop {
     data-points {
       RTA "030 Minutes"
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -204,8 +204,8 @@ project customers-download-and-shop {
     data-points {
       RTA "020 Day"
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -216,8 +216,8 @@ project customers-download-and-shop {
     data-points {
       RTA "030 Minutes"
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -227,8 +227,8 @@ project customers-download-and-shop {
     type "c4:realization"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -238,8 +238,8 @@ project customers-download-and-shop {
     type "c4:realization"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -249,8 +249,8 @@ project customers-download-and-shop {
     type "c4:realization"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -260,8 +260,8 @@ project customers-download-and-shop {
     type "c4:realization"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -271,8 +271,8 @@ project customers-download-and-shop {
     type "c4:realization"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -282,8 +282,8 @@ project customers-download-and-shop {
     type "c4:realization"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -293,8 +293,8 @@ project customers-download-and-shop {
     type "c4:realization"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -304,8 +304,8 @@ project customers-download-and-shop {
     type "infra:hosts"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -315,8 +315,8 @@ project customers-download-and-shop {
     type "infra:hosts"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -326,8 +326,8 @@ project customers-download-and-shop {
     type "infra:hosts"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -337,13 +337,13 @@ project customers-download-and-shop {
     type "infra:hosts"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 }
 
-project client-server-with-an-identity-provider {
+initiative client-server-with-an-identity-provider {
   element team-server {
     type "infra:server"
     displayName "Team server"
@@ -351,8 +351,8 @@ project client-server-with-an-identity-provider {
     data-points {
       RTA "020 Day"
       lifecycle "future"
-      project "client-server-with-an-identity-provider"
-      project-date "2027-09-01"
+      initiative "client-server-with-an-identity-provider"
+      initiative-date "2027-09-01"
     }
   }
 
@@ -362,21 +362,21 @@ project client-server-with-an-identity-provider {
     type "c4:realization"
     data-points {
       lifecycle "future"
-      project "client-server-with-an-identity-provider"
-      project-date "2027-09-01"
+      initiative "client-server-with-an-identity-provider"
+      initiative-date "2027-09-01"
     }
   }
 }
 
-project support-automation {
+initiative support-automation {
   relationship static-hosting-realization-faq {
     source static-hosting
     target faq
     type "c4:realization"
     data-points {
       lifecycle "future"
-      project "support-automation"
-      project-date "2027-12-01"
+      initiative "support-automation"
+      initiative-date "2027-12-01"
     }
   }
 
@@ -386,8 +386,8 @@ project support-automation {
     type "c4:realization"
     data-points {
       lifecycle "future"
-      project "support-automation"
-      project-date "2027-12-01"
+      initiative "support-automation"
+      initiative-date "2027-12-01"
     }
   }
 }

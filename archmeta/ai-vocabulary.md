@@ -268,13 +268,13 @@ Values an element may carry. Use the declared values exactly; anything else is a
 - `end-of-support` (date)
 - `Functional-Fit` (list) — `010 Unreasonable`, `020 Insufficient`, `030 Appropriate`, `040 Perfect`
 - `Hosting` (list) — `010 On premise`, `020 Private cloud`, `030 Hybrid`, `040 Public cloud`, `050 SaaS`
+- `initiative` (string)
+- `initiative-date` (date)
 - `initiative-duration` (duration) — `1d`, `3d`, `1w`, `2w`, `3w`, `1m`, `2m`, `1q`, `2q`, `1s`, `1y`, `2y`, `5y`
 - `IT-Owner` (string)
 - `lifecycle` (lifecycle)
 - `milestone` (date)
 - `Personal-Data` (list) — `010 None`, `020 Personal`, `030 Sensitive`
-- `project` (string)
-- `project-date` (date)
 - `RPA` (list) — `010 Week`, `020 Day`, `030 Minutes`
 - `RPO` (list) — `010 Week`, `020 Day`, `030 Minutes`
 - `RTA` (list) — `010 Week`, `020 Day`, `030 Minutes`

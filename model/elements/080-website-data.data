@@ -21,7 +21,7 @@ entity website-data.signing-key {
   attribute alias string
   attribute pem string
 }
-project customers-download-and-shop {
+initiative customers-download-and-shop {
   entity website-data.customer-account {
     displayName "customer-account"
     description-file "website-data-customer-account.md"

@@ -6,11 +6,11 @@ element answer-a-support-request {
   displayName "Answer a support request"
   description-file "answer-a-support-request.md"
   bpmn-file "answer-a-support-request.bpmn"
-  project support-automation {
+  initiative support-automation {
     data-points {
       lifecycle "deprecated"
-      project "support-automation"
-      project-date "2027-12-01"
+      initiative "support-automation"
+      initiative-date "2027-12-01"
     }
     was { }
   }
@@ -20,11 +20,11 @@ element deliver-a-build-by-mail {
   type "archimate:businessprocess"
   displayName "Deliver a build by mail"
   description-file "deliver-a-build-by-mail.md"
-  project customers-download-and-shop {
+  initiative customers-download-and-shop {
     data-points {
       lifecycle "deprecated"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
     was { }
   }
@@ -46,11 +46,11 @@ element issue-a-licence-by-hand {
   type "archimate:businessprocess"
   displayName "Issue a licence by hand"
   description-file "issue-a-licence-by-hand.md"
-  project customers-download-and-shop {
+  initiative customers-download-and-shop {
     data-points {
       lifecycle "deprecated"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
     was { }
   }
@@ -219,7 +219,7 @@ relationship describe-the-architecture-access-repository {
   type "archimate:access"
 }
 
-project customers-download-and-shop {
+initiative customers-download-and-shop {
   element customer-account {
     type "archimate:businessservice"
     displayName "Customer account"
@@ -227,8 +227,8 @@ project customers-download-and-shop {
     data-points {
       RTO "020 Day"
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -238,8 +238,8 @@ project customers-download-and-shop {
     description-file "issue-the-invoice.md"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -250,8 +250,8 @@ project customers-download-and-shop {
     data-points {
       RTO "030 Minutes"
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -262,8 +262,8 @@ project customers-download-and-shop {
     bpmn-file "onboard-a-customer.bpmn"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -274,8 +274,8 @@ project customers-download-and-shop {
     bpmn-file "sell-a-licence.bpmn"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -285,8 +285,8 @@ project customers-download-and-shop {
     type "archimate:realization"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -296,8 +296,8 @@ project customers-download-and-shop {
     type "archimate:realization"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -307,8 +307,8 @@ project customers-download-and-shop {
     type "archimate:realization"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -318,8 +318,8 @@ project customers-download-and-shop {
     type "archimate:realization"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -329,8 +329,8 @@ project customers-download-and-shop {
     type "archimate:realization"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -340,8 +340,8 @@ project customers-download-and-shop {
     type "archimate:realization"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -351,8 +351,8 @@ project customers-download-and-shop {
     type "archimate:realization"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -362,8 +362,8 @@ project customers-download-and-shop {
     type "archimate:serving"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -373,8 +373,8 @@ project customers-download-and-shop {
     type "archimate:serving"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -384,8 +384,8 @@ project customers-download-and-shop {
     type "archimate:access"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -395,8 +395,8 @@ project customers-download-and-shop {
     type "archimate:access"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -406,8 +406,8 @@ project customers-download-and-shop {
     type "archimate:access"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -417,13 +417,13 @@ project customers-download-and-shop {
     type "archimate:access"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 }
 
-project support-automation {
+initiative support-automation {
   element answer-a-support-request-at-once {
     type "archimate:businessprocess"
     displayName "Answer a support request at once"
@@ -431,8 +431,8 @@ project support-automation {
     bpmn-file "answer-a-support-request-at-once.bpmn"
     data-points {
       lifecycle "future"
-      project "support-automation"
-      project-date "2027-12-01"
+      initiative "support-automation"
+      initiative-date "2027-12-01"
     }
   }
 
@@ -442,8 +442,8 @@ project support-automation {
     type "archimate:realization"
     data-points {
       lifecycle "future"
-      project "support-automation"
-      project-date "2027-12-01"
+      initiative "support-automation"
+      initiative-date "2027-12-01"
     }
   }
 
@@ -453,8 +453,8 @@ project support-automation {
     type "archimate:access"
     data-points {
       lifecycle "future"
-      project "support-automation"
-      project-date "2027-12-01"
+      initiative "support-automation"
+      initiative-date "2027-12-01"
     }
   }
 }

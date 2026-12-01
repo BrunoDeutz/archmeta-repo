@@ -6,11 +6,11 @@ element archmeta {
   displayName "ArchMeta"
   description-file "archmeta.md"
   sequence-file "first-start-of-archmeta.sequence"
-  project customers-download-and-shop {
+  initiative customers-download-and-shop {
     view "archmeta"
     data-points {
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 }
@@ -219,15 +219,15 @@ relationship kernel-uses-repository-data {
   type "data:uses"
 }
 
-project client-server-with-an-identity-provider {
+initiative client-server-with-an-identity-provider {
   element customer-s-identity-provider {
     type "c4:externalsystem"
     displayName "Customer's identity provider"
     description-file "customer-s-identity-provider.md"
     data-points {
       lifecycle "future"
-      project "client-server-with-an-identity-provider"
-      project-date "2027-09-01"
+      initiative "client-server-with-an-identity-provider"
+      initiative-date "2027-09-01"
     }
   }
 
@@ -238,8 +238,8 @@ project client-server-with-an-identity-provider {
     sequence-file "sign-in-through-the-identity-provider.sequence"
     data-points {
       lifecycle "future"
-      project "client-server-with-an-identity-provider"
-      project-date "2027-09-01"
+      initiative "client-server-with-an-identity-provider"
+      initiative-date "2027-09-01"
     }
   }
 
@@ -249,8 +249,8 @@ project client-server-with-an-identity-provider {
     type "archimate:composition"
     data-points {
       lifecycle "future"
-      project "client-server-with-an-identity-provider"
-      project-date "2027-09-01"
+      initiative "client-server-with-an-identity-provider"
+      initiative-date "2027-09-01"
     }
   }
 
@@ -260,8 +260,8 @@ project client-server-with-an-identity-provider {
     type "c4:realization"
     data-points {
       lifecycle "future"
-      project "client-server-with-an-identity-provider"
-      project-date "2027-09-01"
+      initiative "client-server-with-an-identity-provider"
+      initiative-date "2027-09-01"
     }
   }
 
@@ -271,8 +271,8 @@ project client-server-with-an-identity-provider {
     type "c4:uses"
     data-points {
       lifecycle "future"
-      project "client-server-with-an-identity-provider"
-      project-date "2027-09-01"
+      initiative "client-server-with-an-identity-provider"
+      initiative-date "2027-09-01"
     }
   }
 
@@ -282,8 +282,8 @@ project client-server-with-an-identity-provider {
     type "c4:uses"
     data-points {
       lifecycle "future"
-      project "client-server-with-an-identity-provider"
-      project-date "2027-09-01"
+      initiative "client-server-with-an-identity-provider"
+      initiative-date "2027-09-01"
     }
   }
 
@@ -293,13 +293,13 @@ project client-server-with-an-identity-provider {
     type "data:uses"
     data-points {
       lifecycle "future"
-      project "client-server-with-an-identity-provider"
-      project-date "2027-09-01"
+      initiative "client-server-with-an-identity-provider"
+      initiative-date "2027-09-01"
     }
   }
 }
 
-project customers-download-and-shop {
+initiative customers-download-and-shop {
   element account-page {
     type "c4:container"
     displayName "Account page"
@@ -307,8 +307,8 @@ project customers-download-and-shop {
     sequence-file "customer-creation-on-the-web.sequence"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -318,8 +318,8 @@ project customers-download-and-shop {
     description-file "checkout-page.md"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -329,8 +329,8 @@ project customers-download-and-shop {
     description-file "download-page.md"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -340,8 +340,8 @@ project customers-download-and-shop {
     description-file "download-store.md"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -351,8 +351,8 @@ project customers-download-and-shop {
     description-file "licence-store.md"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -362,8 +362,8 @@ project customers-download-and-shop {
     description-file "order-service.md"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -373,8 +373,8 @@ project customers-download-and-shop {
     description-file "order-store.md"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -384,8 +384,8 @@ project customers-download-and-shop {
     description-file "payment-provider.md"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -396,8 +396,8 @@ project customers-download-and-shop {
     sequence-file "from-checkout-to-licence.sequence"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -407,8 +407,8 @@ project customers-download-and-shop {
     type "c4:realization"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -418,8 +418,8 @@ project customers-download-and-shop {
     type "c4:realization"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -429,8 +429,8 @@ project customers-download-and-shop {
     type "c4:realization"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -440,8 +440,8 @@ project customers-download-and-shop {
     type "c4:realization"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -451,8 +451,8 @@ project customers-download-and-shop {
     type "c4:realization"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -462,8 +462,8 @@ project customers-download-and-shop {
     type "archimate:composition"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -473,8 +473,8 @@ project customers-download-and-shop {
     type "archimate:composition"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -484,8 +484,8 @@ project customers-download-and-shop {
     type "archimate:composition"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -495,8 +495,8 @@ project customers-download-and-shop {
     type "archimate:composition"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -506,8 +506,8 @@ project customers-download-and-shop {
     type "archimate:composition"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -517,8 +517,8 @@ project customers-download-and-shop {
     type "archimate:composition"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -528,8 +528,8 @@ project customers-download-and-shop {
     type "archimate:composition"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -539,8 +539,8 @@ project customers-download-and-shop {
     type "c4:uses"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -550,8 +550,8 @@ project customers-download-and-shop {
     type "c4:uses"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -561,8 +561,8 @@ project customers-download-and-shop {
     type "c4:uses"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -572,8 +572,8 @@ project customers-download-and-shop {
     type "c4:uses"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -583,8 +583,8 @@ project customers-download-and-shop {
     type "c4:uses"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -594,8 +594,8 @@ project customers-download-and-shop {
     type "c4:uses"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -605,8 +605,8 @@ project customers-download-and-shop {
     type "c4:uses"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -616,8 +616,8 @@ project customers-download-and-shop {
     type "c4:uses"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -627,8 +627,8 @@ project customers-download-and-shop {
     type "c4:uses"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -638,8 +638,8 @@ project customers-download-and-shop {
     type "data:uses"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -649,21 +649,21 @@ project customers-download-and-shop {
     type "data:uses"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 }
 
-project support-automation {
+initiative support-automation {
   element ai-assistant {
     type "c4:externalsystem"
     displayName "AI assistant"
     description-file "ai-assistant.md"
     data-points {
       lifecycle "future"
-      project "support-automation"
-      project-date "2027-12-01"
+      initiative "support-automation"
+      initiative-date "2027-12-01"
     }
   }
 
@@ -673,8 +673,8 @@ project support-automation {
     description-file "faq.md"
     data-points {
       lifecycle "future"
-      project "support-automation"
-      project-date "2027-12-01"
+      initiative "support-automation"
+      initiative-date "2027-12-01"
     }
   }
 
@@ -684,8 +684,8 @@ project support-automation {
     description-file "support-agent.md"
     data-points {
       lifecycle "future"
-      project "support-automation"
-      project-date "2027-12-01"
+      initiative "support-automation"
+      initiative-date "2027-12-01"
     }
   }
 
@@ -695,8 +695,8 @@ project support-automation {
     type "c4:realization"
     data-points {
       lifecycle "future"
-      project "support-automation"
-      project-date "2027-12-01"
+      initiative "support-automation"
+      initiative-date "2027-12-01"
     }
   }
 
@@ -706,8 +706,8 @@ project support-automation {
     type "c4:realization"
     data-points {
       lifecycle "future"
-      project "support-automation"
-      project-date "2027-12-01"
+      initiative "support-automation"
+      initiative-date "2027-12-01"
     }
   }
 
@@ -717,8 +717,8 @@ project support-automation {
     type "archimate:composition"
     data-points {
       lifecycle "future"
-      project "support-automation"
-      project-date "2027-12-01"
+      initiative "support-automation"
+      initiative-date "2027-12-01"
     }
   }
 
@@ -728,8 +728,8 @@ project support-automation {
     type "archimate:composition"
     data-points {
       lifecycle "future"
-      project "support-automation"
-      project-date "2027-12-01"
+      initiative "support-automation"
+      initiative-date "2027-12-01"
     }
   }
 
@@ -739,8 +739,8 @@ project support-automation {
     type "c4:uses"
     data-points {
       lifecycle "future"
-      project "support-automation"
-      project-date "2027-12-01"
+      initiative "support-automation"
+      initiative-date "2027-12-01"
     }
   }
 
@@ -750,8 +750,8 @@ project support-automation {
     type "c4:uses"
     data-points {
       lifecycle "future"
-      project "support-automation"
-      project-date "2027-12-01"
+      initiative "support-automation"
+      initiative-date "2027-12-01"
     }
   }
 }

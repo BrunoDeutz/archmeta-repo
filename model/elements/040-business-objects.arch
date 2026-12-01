@@ -115,15 +115,15 @@ relationship repository-data-change-project-association-architecture-project {
   type "data:association"
 }
 
-project customers-download-and-shop {
+initiative customers-download-and-shop {
   element customer {
     type "archimate:businessactor"
     displayName "Customer"
     description-file "customer.md"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -133,8 +133,8 @@ project customers-download-and-shop {
     description-file "invoice.md"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -144,8 +144,8 @@ project customers-download-and-shop {
     description-file "order.md"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -155,8 +155,8 @@ project customers-download-and-shop {
     type "archimate:association"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -166,8 +166,8 @@ project customers-download-and-shop {
     type "archimate:association"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -177,8 +177,8 @@ project customers-download-and-shop {
     type "archimate:association"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 }

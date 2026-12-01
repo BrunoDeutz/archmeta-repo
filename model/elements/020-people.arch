@@ -103,15 +103,15 @@ relationship customer-architect-uses-viewer {
   type "c4:uses"
 }
 
-project customers-download-and-shop {
+initiative customers-download-and-shop {
   relationship customer-architect-uses-account-page {
     source customer-architect
     target account-page
     type "c4:uses"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -121,8 +121,8 @@ project customers-download-and-shop {
     type "c4:uses"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 
@@ -132,21 +132,21 @@ project customers-download-and-shop {
     type "c4:uses"
     data-points {
       lifecycle "future"
-      project "customers-download-and-shop"
-      project-date "2027-03-01"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
     }
   }
 }
 
-project support-automation {
+initiative support-automation {
   relationship customer-architect-uses-faq {
     source customer-architect
     target faq
     type "c4:uses"
     data-points {
       lifecycle "future"
-      project "support-automation"
-      project-date "2027-12-01"
+      initiative "support-automation"
+      initiative-date "2027-12-01"
     }
   }
 
@@ -156,8 +156,8 @@ project support-automation {
     type "c4:uses"
     data-points {
       lifecycle "future"
-      project "support-automation"
-      project-date "2027-12-01"
+      initiative "support-automation"
+      initiative-date "2027-12-01"
     }
   }
 }
