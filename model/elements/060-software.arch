@@ -27,6 +27,16 @@ element build-pipeline {
   description-file "build-pipeline.md"
 }
 
+element customer-s-identity-provider {
+  type "c4:externalsystem"
+  displayName "Customer's identity provider"
+  description-file "customer-s-identity-provider.md"
+  data-points {
+    initiative "client-server-with-an-identity-provider"
+    initiative-date "2027-09-01"
+  }
+}
+
 element desktop-launcher {
   type "c4:container"
   displayName "Desktop launcher"
@@ -76,6 +86,17 @@ element publisher {
   type "c4:container"
   displayName "Publisher"
   description-file "publisher.md"
+}
+
+element shared-kernel {
+  type "c4:container"
+  displayName "Shared Kernel"
+  description-file "shared-kernel.md"
+  sequence-file "sign-in-through-the-identity-provider.sequence"
+  data-points {
+    initiative "client-server-with-an-identity-provider"
+    initiative-date "2027-09-01"
+  }
 }
 
 element source-repository {
@@ -225,83 +246,53 @@ relationship kernel-uses-repository-data {
   type "data:uses"
 }
 
-initiative client-server-with-an-identity-provider {
-  element customer-s-identity-provider {
-    type "c4:externalsystem"
-    displayName "Customer's identity provider"
-    description-file "customer-s-identity-provider.md"
-    data-points {
-      lifecycle "future"
-      initiative "client-server-with-an-identity-provider"
-      initiative-date "2027-09-01"
-    }
+relationship archmeta-composition-shared-kernel {
+  source archmeta
+  target shared-kernel
+  type "archimate:composition"
+  data-points {
+    initiative "client-server-with-an-identity-provider"
+    initiative-date "2027-09-01"
   }
+}
 
-  element shared-kernel {
-    type "c4:container"
-    displayName "Shared Kernel"
-    description-file "shared-kernel.md"
-    sequence-file "sign-in-through-the-identity-provider.sequence"
-    data-points {
-      lifecycle "future"
-      initiative "client-server-with-an-identity-provider"
-      initiative-date "2027-09-01"
-    }
+relationship shared-kernel-realization-model-authoring {
+  source shared-kernel
+  target model-authoring
+  type "c4:realization"
+  data-points {
+    initiative "client-server-with-an-identity-provider"
+    initiative-date "2027-09-01"
   }
+}
 
-  relationship archmeta-composition-shared-kernel {
-    source archmeta
-    target shared-kernel
-    type "archimate:composition"
-    data-points {
-      lifecycle "future"
-      initiative "client-server-with-an-identity-provider"
-      initiative-date "2027-09-01"
-    }
+relationship viewer-uses-shared-kernel {
+  source viewer
+  target shared-kernel
+  type "c4:uses"
+  data-points {
+    initiative "client-server-with-an-identity-provider"
+    initiative-date "2027-09-01"
   }
+}
 
-  relationship shared-kernel-realization-model-authoring {
-    source shared-kernel
-    target model-authoring
-    type "c4:realization"
-    data-points {
-      lifecycle "future"
-      initiative "client-server-with-an-identity-provider"
-      initiative-date "2027-09-01"
-    }
+relationship shared-kernel-uses-customer-s-identity-provider {
+  source shared-kernel
+  target customer-s-identity-provider
+  type "c4:uses"
+  data-points {
+    initiative "client-server-with-an-identity-provider"
+    initiative-date "2027-09-01"
   }
+}
 
-  relationship viewer-uses-shared-kernel {
-    source viewer
-    target shared-kernel
-    type "c4:uses"
-    data-points {
-      lifecycle "future"
-      initiative "client-server-with-an-identity-provider"
-      initiative-date "2027-09-01"
-    }
-  }
-
-  relationship shared-kernel-uses-customer-s-identity-provider {
-    source shared-kernel
-    target customer-s-identity-provider
-    type "c4:uses"
-    data-points {
-      lifecycle "future"
-      initiative "client-server-with-an-identity-provider"
-      initiative-date "2027-09-01"
-    }
-  }
-
-  relationship shared-kernel-uses-repository-data {
-    source shared-kernel
-    target repository-data
-    type "data:uses"
-    data-points {
-      lifecycle "future"
-      initiative "client-server-with-an-identity-provider"
-      initiative-date "2027-09-01"
-    }
+relationship shared-kernel-uses-repository-data {
+  source shared-kernel
+  target repository-data
+  type "data:uses"
+  data-points {
+    initiative "client-server-with-an-identity-provider"
+    initiative-date "2027-09-01"
   }
 }
 

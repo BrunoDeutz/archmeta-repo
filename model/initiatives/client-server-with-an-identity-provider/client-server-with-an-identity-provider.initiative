@@ -6,5 +6,5 @@ initiative client-server-with-an-identity-provider {
   approved "2026-11-25"
   delivery "2027-09-01"
   closing "2026-12-03"
-  files "model/descriptions/shared-kernel.md", "model/descriptions/customer-s-identity-provider.md", "model/descriptions/team-server.md", "model/sequences/sign-in-through-the-identity-provider.sequence"
+  closed "2026-12-03"
 }

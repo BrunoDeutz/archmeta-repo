@@ -1,6 +1,30 @@
 displayName "Infrastructure"
 description "What the software runs on."
 
+element browser {
+  type "infra:browser"
+  displayName "Browser"
+  description-file "browser.md"
+  data-points {
+    RTA "030 Minutes"
+  }
+}
+
+element cdn {
+  type "infra:cdn"
+  displayName "CDN"
+  description-file "cdn.md"
+}
+
+element ci-runner {
+  type "infra:ci"
+  displayName "CI runner"
+  description-file "ci-runner.md"
+  data-points {
+    RTA "030 Minutes"
+  }
+}
+
 element cloud-account {
   type "infra:cloud"
   displayName "Cloud account"
@@ -13,16 +37,28 @@ element dns {
   description-file "dns.md"
 }
 
-element cdn {
-  type "infra:cdn"
-  displayName "CDN"
-  description-file "cdn.md"
+element founder-s-mailbox {
+  type "infra:email"
+  displayName "Founder's mailbox"
+  description-file "founder-s-mailbox.md"
+  data-points {
+    RTA "020 Day"
+  }
 }
 
-element static-hosting {
-  type "infra:statichosting"
-  displayName "Static hosting"
-  description-file "static-hosting.md"
+element founder-s-workstation {
+  type "infra:workstation"
+  displayName "Founder's workstation"
+  description-file "founder-s-workstation.md"
+  data-points {
+    RTA "020 Day"
+  }
+}
+
+element git-hosting {
+  type "infra:gitrepo"
+  displayName "Git hosting"
+  description-file "git-hosting.md"
   data-points {
     RTA "030 Minutes"
   }
@@ -37,48 +73,23 @@ element key-management {
   }
 }
 
-element git-hosting {
-  type "infra:gitrepo"
-  displayName "Git hosting"
-  description-file "git-hosting.md"
+element static-hosting {
+  type "infra:statichosting"
+  displayName "Static hosting"
+  description-file "static-hosting.md"
   data-points {
     RTA "030 Minutes"
   }
 }
 
-element ci-runner {
-  type "infra:ci"
-  displayName "CI runner"
-  description-file "ci-runner.md"
-  data-points {
-    RTA "030 Minutes"
-  }
-}
-
-element founder-s-workstation {
-  type "infra:workstation"
-  displayName "Founder's workstation"
-  description-file "founder-s-workstation.md"
+element team-server {
+  type "infra:server"
+  displayName "Team server"
+  description-file "team-server.md"
   data-points {
     RTA "020 Day"
-  }
-}
-
-element browser {
-  type "infra:browser"
-  displayName "Browser"
-  description-file "browser.md"
-  data-points {
-    RTA "030 Minutes"
-  }
-}
-
-element founder-s-mailbox {
-  type "infra:email"
-  displayName "Founder's mailbox"
-  description-file "founder-s-mailbox.md"
-  data-points {
-    RTA "020 Day"
+    initiative "client-server-with-an-identity-provider"
+    initiative-date "2027-09-01"
   }
 }
 
@@ -172,13 +183,23 @@ relationship cloud-account-hosts-key-management {
   type "infra:hosts"
 }
 
+relationship team-server-realization-shared-kernel {
+  source team-server
+  target shared-kernel
+  type "c4:realization"
+  data-points {
+    initiative "client-server-with-an-identity-provider"
+    initiative-date "2027-09-01"
+  }
+}
+
 initiative customers-download-and-shop {
-  element identity {
-    type "infra:identity"
-    displayName "Identity"
-    description-file "identity.md"
+  element database {
+    type "infra:database"
+    displayName "Database"
+    description-file "database.md"
     data-points {
-      RTA "030 Minutes"
+      RTA "020 Day"
       lifecycle "future"
       initiative "customers-download-and-shop"
       initiative-date "2027-03-01"
@@ -197,12 +218,12 @@ initiative customers-download-and-shop {
     }
   }
 
-  element database {
-    type "infra:database"
-    displayName "Database"
-    description-file "database.md"
+  element identity {
+    type "infra:identity"
+    displayName "Identity"
+    description-file "identity.md"
     data-points {
-      RTA "020 Day"
+      RTA "030 Minutes"
       lifecycle "future"
       initiative "customers-download-and-shop"
       initiative-date "2027-03-01"
@@ -339,31 +360,6 @@ initiative customers-download-and-shop {
       lifecycle "future"
       initiative "customers-download-and-shop"
       initiative-date "2027-03-01"
-    }
-  }
-}
-
-initiative client-server-with-an-identity-provider {
-  element team-server {
-    type "infra:server"
-    displayName "Team server"
-    description-file "team-server.md"
-    data-points {
-      RTA "020 Day"
-      lifecycle "future"
-      initiative "client-server-with-an-identity-provider"
-      initiative-date "2027-09-01"
-    }
-  }
-
-  relationship team-server-realization-shared-kernel {
-    source team-server
-    target shared-kernel
-    type "c4:realization"
-    data-points {
-      lifecycle "future"
-      initiative "client-server-with-an-identity-provider"
-      initiative-date "2027-09-01"
     }
   }
 }
