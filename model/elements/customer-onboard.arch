@@ -1,5 +1,5 @@
 displayName "Customer onboard"
-description "What a customer does from a first visit to the end of the free year, and the free licence B9 signs for it."
+description "What a customer does from a first visit to the end of the free year, and the licence the website signs for each account."
 
 element create-a-first-model {
   type "archimate:businessprocess"
@@ -71,30 +71,10 @@ relationship sign-the-free-licence-realization-licence-delivery {
   }
 }
 
-relationship b9-founder-assignment-sign-the-free-licence {
-  source b9-founder
-  target sign-the-free-licence
-  type "archimate:assignment"
-  data-points {
-    initiative "customers-download-and-shop"
-    initiative-date "2027-03-01"
-  }
-}
-
 relationship licence-issuing-serving-sign-the-free-licence {
   source licence-issuing
   target sign-the-free-licence
   type "archimate:serving"
-  data-points {
-    initiative "customers-download-and-shop"
-    initiative-date "2027-03-01"
-  }
-}
-
-relationship release-a-version-access-free-licence {
-  source release-a-version
-  target free-licence
-  type "archimate:access"
   data-points {
     initiative "customers-download-and-shop"
     initiative-date "2027-03-01"
@@ -185,6 +165,26 @@ relationship install-archmeta-triggering-create-a-first-model {
   source install-archmeta
   target create-a-first-model
   type "archimate:triggering"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
+  }
+}
+
+relationship onboard-a-customer-aggregation-sign-the-free-licence {
+  source onboard-a-customer
+  target sign-the-free-licence
+  type "archimate:aggregation"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
+  }
+}
+
+relationship account-and-sign-in-serving-sign-the-free-licence {
+  source account-and-sign-in
+  target sign-the-free-licence
+  type "archimate:serving"
   data-points {
     initiative "customers-download-and-shop"
     initiative-date "2027-03-01"

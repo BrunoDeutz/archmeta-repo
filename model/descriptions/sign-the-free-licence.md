@@ -1,5 +1,3 @@
-B9 signs one free licence for each release and puts it inside the PC and Mac packages, so a customer never handles a licence file.
+The website signs a free licence for each account the moment its email is confirmed, so every customer gets their own licence without the founder signing anything.
 
-The founder signs it with the production key held in the cloud key service, under MFA, as part of Release a version. The licence allows any number of elements and switches off git automation, the multi-user server, the Assistant and the MCP route. Its expiry is set one year after the day it is signed. The Kernel checks it with the same code that checks a paid licence, so a damaged or altered file stops the product instead of falling back to a demo.
-
-Because one licence goes to everyone, every copy of a release reaches its expiry on the same day, whatever day it was downloaded.
+The issuing function signs with the website's own key in the cloud key service; it needs no MFA code, unlike a licence the founder signs by hand. The licence names the customer's company, which the imprint shows on every page, allows any number of elements, switches off git automation, the multi-user server, the Assistant and the MCP route, and expires one year after it is signed. The customer downloads it from the account page as `archmeta.license`. Licence issuing serves the process and Account and sign-in starts it.
