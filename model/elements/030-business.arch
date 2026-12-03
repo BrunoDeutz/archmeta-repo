@@ -6,13 +6,21 @@ element answer-a-support-request {
   displayName "Answer a support request"
   description-file "answer-a-support-request.md"
   bpmn-file "answer-a-support-request.bpmn"
-  initiative support-automation {
-    data-points {
-      lifecycle "deprecated"
-      initiative "support-automation"
-      initiative-date "2027-12-01"
-    }
-    was { }
+  data-points {
+    lifecycle "deprecated"
+    initiative "support-automation"
+    initiative-date "2027-12-01"
+  }
+}
+
+element answer-a-support-request-at-once {
+  type "archimate:businessprocess"
+  displayName "Answer a support request at once"
+  description-file "answer-a-support-request-at-once.md"
+  bpmn-file "answer-a-support-request-at-once.bpmn"
+  data-points {
+    initiative "support-automation"
+    initiative-date "2027-12-01"
   }
 }
 
@@ -397,38 +405,22 @@ relationship issue-the-invoice-access-invoice {
   }
 }
 
-initiative support-automation {
-  element answer-a-support-request-at-once {
-    type "archimate:businessprocess"
-    displayName "Answer a support request at once"
-    description-file "answer-a-support-request-at-once.md"
-    bpmn-file "answer-a-support-request-at-once.bpmn"
-    data-points {
-      lifecycle "future"
-      initiative "support-automation"
-      initiative-date "2027-12-01"
-    }
+relationship answer-a-support-request-at-once-realization-support {
+  source answer-a-support-request-at-once
+  target support
+  type "archimate:realization"
+  data-points {
+    initiative "support-automation"
+    initiative-date "2027-12-01"
   }
+}
 
-  relationship answer-a-support-request-at-once-realization-support {
-    source answer-a-support-request-at-once
-    target support
-    type "archimate:realization"
-    data-points {
-      lifecycle "future"
-      initiative "support-automation"
-      initiative-date "2027-12-01"
-    }
-  }
-
-  relationship answer-a-support-request-at-once-access-support-request {
-    source answer-a-support-request-at-once
-    target support-request
-    type "archimate:access"
-    data-points {
-      lifecycle "future"
-      initiative "support-automation"
-      initiative-date "2027-12-01"
-    }
+relationship answer-a-support-request-at-once-access-support-request {
+  source answer-a-support-request-at-once
+  target support-request
+  type "archimate:access"
+  data-points {
+    initiative "support-automation"
+    initiative-date "2027-12-01"
   }
 }

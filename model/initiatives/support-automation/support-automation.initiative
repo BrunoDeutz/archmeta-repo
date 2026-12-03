@@ -6,5 +6,5 @@ initiative support-automation {
   approved "2026-11-25"
   delivery "2027-12-01"
   closing "2026-12-03"
-  files "model/descriptions/answer-a-support-request-at-once.md", "model/descriptions/self-service-support.md", "model/descriptions/faq.md", "model/descriptions/support-agent.md", "model/descriptions/ai-assistant.md", "model/processes/answer-a-support-request-at-once.bpmn"
+  closed "2026-12-03"
 }

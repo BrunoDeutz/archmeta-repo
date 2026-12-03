@@ -133,26 +133,22 @@ relationship visitor-uses-account-page {
   }
 }
 
-initiative support-automation {
-  relationship customer-architect-uses-faq {
-    source customer-architect
-    target faq
-    type "c4:uses"
-    data-points {
-      lifecycle "future"
-      initiative "support-automation"
-      initiative-date "2027-12-01"
-    }
+relationship customer-architect-uses-faq {
+  source customer-architect
+  target faq
+  type "c4:uses"
+  data-points {
+    initiative "support-automation"
+    initiative-date "2027-12-01"
   }
+}
 
-  relationship customer-architect-uses-support-agent {
-    source customer-architect
-    target support-agent
-    type "c4:uses"
-    data-points {
-      lifecycle "future"
-      initiative "support-automation"
-      initiative-date "2027-12-01"
-    }
+relationship customer-architect-uses-support-agent {
+  source customer-architect
+  target support-agent
+  type "c4:uses"
+  data-points {
+    initiative "support-automation"
+    initiative-date "2027-12-01"
   }
 }

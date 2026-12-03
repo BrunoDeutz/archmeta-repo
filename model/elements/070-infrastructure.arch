@@ -347,26 +347,22 @@ relationship cloud-account-hosts-object-storage {
   }
 }
 
-initiative support-automation {
-  relationship static-hosting-realization-faq {
-    source static-hosting
-    target faq
-    type "c4:realization"
-    data-points {
-      lifecycle "future"
-      initiative "support-automation"
-      initiative-date "2027-12-01"
-    }
+relationship static-hosting-realization-faq {
+  source static-hosting
+  target faq
+  type "c4:realization"
+  data-points {
+    initiative "support-automation"
+    initiative-date "2027-12-01"
   }
+}
 
-  relationship function-runtime-realization-support-agent {
-    source function-runtime
-    target support-agent
-    type "c4:realization"
-    data-points {
-      lifecycle "future"
-      initiative "support-automation"
-      initiative-date "2027-12-01"
-    }
+relationship function-runtime-realization-support-agent {
+  source function-runtime
+  target support-agent
+  type "c4:realization"
+  data-points {
+    initiative "support-automation"
+    initiative-date "2027-12-01"
   }
 }

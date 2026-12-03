@@ -103,6 +103,16 @@ element release-package {
   description-file "release-package.md"
 }
 
+element self-service-support {
+  type "archimate:applicationservice"
+  displayName "Self-service support"
+  description-file "self-service-support.md"
+  data-points {
+    initiative "support-automation"
+    initiative-date "2027-12-01"
+  }
+}
+
 element site-generation {
   type "archimate:applicationservice"
   displayName "Site generation"
@@ -389,26 +399,12 @@ relationship website-data-invoice-association-invoice-record {
   }
 }
 
-initiative support-automation {
-  element self-service-support {
-    type "archimate:applicationservice"
-    displayName "Self-service support"
-    description-file "self-service-support.md"
-    data-points {
-      lifecycle "future"
-      initiative "support-automation"
-      initiative-date "2027-12-01"
-    }
-  }
-
-  relationship self-service-support-serving-answer-a-support-request-at-once {
-    source self-service-support
-    target answer-a-support-request-at-once
-    type "archimate:serving"
-    data-points {
-      lifecycle "future"
-      initiative "support-automation"
-      initiative-date "2027-12-01"
-    }
+relationship self-service-support-serving-answer-a-support-request-at-once {
+  source self-service-support
+  target answer-a-support-request-at-once
+  type "archimate:serving"
+  data-points {
+    initiative "support-automation"
+    initiative-date "2027-12-01"
   }
 }

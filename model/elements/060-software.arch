@@ -12,6 +12,16 @@ element account-page {
   }
 }
 
+element ai-assistant {
+  type "c4:externalsystem"
+  displayName "AI assistant"
+  description-file "ai-assistant.md"
+  data-points {
+    initiative "support-automation"
+    initiative-date "2027-12-01"
+  }
+}
+
 element archmeta {
   type "c4:softwaresystem"
   displayName "ArchMeta"
@@ -86,6 +96,16 @@ element email-service {
   type "c4:externalsystem"
   displayName "Email service"
   description-file "email-service.md"
+}
+
+element faq {
+  type "c4:container"
+  displayName "FAQ"
+  description-file "faq.md"
+  data-points {
+    initiative "support-automation"
+    initiative-date "2027-12-01"
+  }
 }
 
 element kernel {
@@ -193,6 +213,16 @@ element source-repository {
   type "c4:container"
   displayName "Source repository"
   description-file "source-repository.md"
+}
+
+element support-agent {
+  type "c4:container"
+  displayName "Support agent"
+  description-file "support-agent.md"
+  data-points {
+    initiative "support-automation"
+    initiative-date "2027-12-01"
+  }
 }
 
 element viewer {
@@ -616,103 +646,62 @@ relationship account-page-uses-website-data {
   }
 }
 
-initiative support-automation {
-  element ai-assistant {
-    type "c4:externalsystem"
-    displayName "AI assistant"
-    description-file "ai-assistant.md"
-    data-points {
-      lifecycle "future"
-      initiative "support-automation"
-      initiative-date "2027-12-01"
-    }
+relationship faq-realization-self-service-support {
+  source faq
+  target self-service-support
+  type "c4:realization"
+  data-points {
+    initiative "support-automation"
+    initiative-date "2027-12-01"
   }
+}
 
-  element faq {
-    type "c4:container"
-    displayName "FAQ"
-    description-file "faq.md"
-    data-points {
-      lifecycle "future"
-      initiative "support-automation"
-      initiative-date "2027-12-01"
-    }
+relationship support-agent-realization-self-service-support {
+  source support-agent
+  target self-service-support
+  type "c4:realization"
+  data-points {
+    initiative "support-automation"
+    initiative-date "2027-12-01"
   }
+}
 
-  element support-agent {
-    type "c4:container"
-    displayName "Support agent"
-    description-file "support-agent.md"
-    data-points {
-      lifecycle "future"
-      initiative "support-automation"
-      initiative-date "2027-12-01"
-    }
+relationship public-website-composition-faq {
+  source public-website
+  target faq
+  type "archimate:composition"
+  data-points {
+    initiative "support-automation"
+    initiative-date "2027-12-01"
   }
+}
 
-  relationship faq-realization-self-service-support {
-    source faq
-    target self-service-support
-    type "c4:realization"
-    data-points {
-      lifecycle "future"
-      initiative "support-automation"
-      initiative-date "2027-12-01"
-    }
+relationship public-website-composition-support-agent {
+  source public-website
+  target support-agent
+  type "archimate:composition"
+  data-points {
+    initiative "support-automation"
+    initiative-date "2027-12-01"
   }
+}
 
-  relationship support-agent-realization-self-service-support {
-    source support-agent
-    target self-service-support
-    type "c4:realization"
-    data-points {
-      lifecycle "future"
-      initiative "support-automation"
-      initiative-date "2027-12-01"
-    }
+relationship support-agent-uses-ai-assistant {
+  source support-agent
+  target ai-assistant
+  type "c4:uses"
+  data-points {
+    initiative "support-automation"
+    initiative-date "2027-12-01"
   }
+}
 
-  relationship public-website-composition-faq {
-    source public-website
-    target faq
-    type "archimate:composition"
-    data-points {
-      lifecycle "future"
-      initiative "support-automation"
-      initiative-date "2027-12-01"
-    }
-  }
-
-  relationship public-website-composition-support-agent {
-    source public-website
-    target support-agent
-    type "archimate:composition"
-    data-points {
-      lifecycle "future"
-      initiative "support-automation"
-      initiative-date "2027-12-01"
-    }
-  }
-
-  relationship support-agent-uses-ai-assistant {
-    source support-agent
-    target ai-assistant
-    type "c4:uses"
-    data-points {
-      lifecycle "future"
-      initiative "support-automation"
-      initiative-date "2027-12-01"
-    }
-  }
-
-  relationship support-agent-uses-faq {
-    source support-agent
-    target faq
-    type "c4:uses"
-    data-points {
-      lifecycle "future"
-      initiative "support-automation"
-      initiative-date "2027-12-01"
-    }
+relationship support-agent-uses-faq {
+  source support-agent
+  target faq
+  type "c4:uses"
+  data-points {
+    initiative "support-automation"
+    initiative-date "2027-12-01"
   }
 }
