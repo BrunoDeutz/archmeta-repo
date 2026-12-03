@@ -1,0 +1,213 @@
+displayName "Customer onboard"
+description "What a customer does from a first visit to the end of the free year, and the free licence B9 signs for it."
+
+initiative customers-download-and-shop {
+  element sign-the-free-licence {
+    type "archimate:businessprocess"
+    displayName "Sign the free licence"
+    description-file "sign-the-free-licence.md"
+    data-points {
+      lifecycle "future"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
+    }
+  }
+
+  element free-licence {
+    type "archimate:businessobject"
+    displayName "Free licence"
+    description-file "free-licence.md"
+    data-points {
+      lifecycle "future"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
+    }
+  }
+
+  element install-archmeta {
+    type "archimate:businessprocess"
+    displayName "Install ArchMeta"
+    description-file "install-archmeta.md"
+    data-points {
+      lifecycle "future"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
+    }
+  }
+
+  element create-a-first-model {
+    type "archimate:businessprocess"
+    displayName "Create a first model"
+    description-file "create-a-first-model.md"
+    data-points {
+      lifecycle "future"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
+    }
+  }
+
+  relationship free-licence-specialization-licence {
+    source free-licence
+    target licence
+    type "archimate:specialization"
+    data-points {
+      lifecycle "future"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
+    }
+  }
+
+  relationship sign-the-free-licence-access-free-licence {
+    source sign-the-free-licence
+    target free-licence
+    type "archimate:access"
+    data-points {
+      lifecycle "future"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
+    }
+  }
+
+  relationship sign-the-free-licence-realization-licence-delivery {
+    source sign-the-free-licence
+    target licence-delivery
+    type "archimate:realization"
+    data-points {
+      lifecycle "future"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
+    }
+  }
+
+  relationship b9-founder-assignment-sign-the-free-licence {
+    source b9-founder
+    target sign-the-free-licence
+    type "archimate:assignment"
+    data-points {
+      lifecycle "future"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
+    }
+  }
+
+  relationship licence-issuing-serving-sign-the-free-licence {
+    source licence-issuing
+    target sign-the-free-licence
+    type "archimate:serving"
+    data-points {
+      lifecycle "future"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
+    }
+  }
+
+  relationship release-a-version-access-free-licence {
+    source release-a-version
+    target free-licence
+    type "archimate:access"
+    data-points {
+      lifecycle "future"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
+    }
+  }
+
+  relationship customer-architect-assignment-install-archmeta {
+    source customer-architect
+    target install-archmeta
+    type "archimate:assignment"
+    data-points {
+      lifecycle "future"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
+    }
+  }
+
+  relationship customer-architect-assignment-create-a-first-model {
+    source customer-architect
+    target create-a-first-model
+    type "archimate:assignment"
+    data-points {
+      lifecycle "future"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
+    }
+  }
+
+  relationship install-archmeta-access-free-licence {
+    source install-archmeta
+    target free-licence
+    type "archimate:access"
+    data-points {
+      lifecycle "future"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
+    }
+  }
+
+  relationship software-download-serving-install-archmeta {
+    source software-download
+    target install-archmeta
+    type "archimate:serving"
+    data-points {
+      lifecycle "future"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
+    }
+  }
+
+  relationship model-authoring-serving-create-a-first-model {
+    source model-authoring
+    target create-a-first-model
+    type "archimate:serving"
+    data-points {
+      lifecycle "future"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
+    }
+  }
+
+  relationship create-a-first-model-access-repository {
+    source create-a-first-model
+    target repository
+    type "archimate:access"
+    data-points {
+      lifecycle "future"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
+    }
+  }
+
+  relationship onboard-a-customer-aggregation-install-archmeta {
+    source onboard-a-customer
+    target install-archmeta
+    type "archimate:aggregation"
+    data-points {
+      lifecycle "future"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
+    }
+  }
+
+  relationship onboard-a-customer-aggregation-create-a-first-model {
+    source onboard-a-customer
+    target create-a-first-model
+    type "archimate:aggregation"
+    data-points {
+      lifecycle "future"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
+    }
+  }
+
+  relationship install-archmeta-triggering-create-a-first-model {
+    source install-archmeta
+    target create-a-first-model
+    type "archimate:triggering"
+    data-points {
+      lifecycle "future"
+      initiative "customers-download-and-shop"
+      initiative-date "2027-03-01"
+    }
+  }
+}

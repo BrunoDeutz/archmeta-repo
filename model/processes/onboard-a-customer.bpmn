@@ -1,88 +1,923 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:archmeta="https://archmeta.dev/schema/bpmn/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_1" targetNamespace="http://archmeta.dev/bpmn">
+  <bpmn:collaboration id="Collaboration_1">
+    <bpmn:participant id="Participant_1" name="Onboard a customer" processRef="Process_1" />
+  </bpmn:collaboration>
   <bpmn:process id="Process_1" name="Onboard a customer" isExecutable="false">
     <bpmn:extensionElements>
       <archmeta:ref element="onboard-a-customer" />
     </bpmn:extensionElements>
-    <bpmn:startEvent id="Start_1" name="A visitor wants to try">
-      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+    <bpmn:laneSet id="LaneSet_1">
+      <bpmn:lane id="Lane_Customer" name="Customer architect">
+        <bpmn:extensionElements>
+          <archmeta:ref element="customer-architect" />
+        </bpmn:extensionElements>
+        <bpmn:flowNodeRef>Start_Visitor</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Sub_Discover</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Sub_Account</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Download</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Sub_Install</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Sub_FirstModel</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Work</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gw_Continue</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Ask</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Paid</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Kept</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Website" name="ArchMeta website">
+        <bpmn:extensionElements>
+          <archmeta:ref element="public-website" />
+        </bpmn:extensionElements>
+        <bpmn:flowNodeRef>Task_Deliver</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_App" name="ArchMeta on the customer's machine">
+        <bpmn:extensionElements>
+          <archmeta:ref element="archmeta" />
+        </bpmn:extensionElements>
+        <bpmn:flowNodeRef>Timer_Expiry</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ReadOnly</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Founder" name="B9 founder">
+        <bpmn:extensionElements>
+          <archmeta:ref element="b9-founder" />
+        </bpmn:extensionElements>
+        <bpmn:flowNodeRef>Start_Release</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Sub_Release</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Publish</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Available</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start_Visitor" name="A visitor finds ArchMeta">
+      <bpmn:outgoing>Flow_Start_Visitor_Sub_Discover</bpmn:outgoing>
     </bpmn:startEvent>
-    <bpmn:task id="Task_1" name="Create an account">
+    <bpmn:subProcess id="Sub_Discover" name="Discover ArchMeta">
+      <bpmn:extensionElements>
+        <archmeta:ref element="product-information" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_Start_Visitor_Sub_Discover</bpmn:incoming>
+      <bpmn:outgoing>Flow_Sub_Discover_Sub_Account</bpmn:outgoing>
+      <bpmn:startEvent id="D_start" name="Hears of ArchMeta">
+        <bpmn:outgoing>Flow_D_start_D_home</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:task id="D_home" name="Read the home page">
+        <bpmn:extensionElements>
+          <archmeta:ref element="public-website" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_D_start_D_home</bpmn:incoming>
+        <bpmn:outgoing>Flow_D_home_D_sample</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:task id="D_sample" name="Look at the sample published site">
+        <bpmn:extensionElements>
+          <archmeta:ref element="public-site" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_D_home_D_sample</bpmn:incoming>
+        <bpmn:outgoing>Flow_D_sample_D_guide</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:task id="D_guide" name="Read the guide">
+        <bpmn:extensionElements>
+          <archmeta:ref element="product-information" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_D_sample_D_guide</bpmn:incoming>
+        <bpmn:outgoing>Flow_D_guide_D_end</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:endEvent id="D_end" name="Wants to try">
+        <bpmn:incoming>Flow_D_guide_D_end</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_D_start_D_home" sourceRef="D_start" targetRef="D_home" />
+      <bpmn:sequenceFlow id="Flow_D_home_D_sample" sourceRef="D_home" targetRef="D_sample" />
+      <bpmn:sequenceFlow id="Flow_D_sample_D_guide" sourceRef="D_sample" targetRef="D_guide" />
+      <bpmn:sequenceFlow id="Flow_D_guide_D_end" sourceRef="D_guide" targetRef="D_end" />
+    </bpmn:subProcess>
+    <bpmn:subProcess id="Sub_Account" name="Create an account">
       <bpmn:extensionElements>
         <archmeta:ref element="account-and-sign-in" />
       </bpmn:extensionElements>
-      <bpmn:incoming>Flow_1</bpmn:incoming>
-      <bpmn:outgoing>Flow_2</bpmn:outgoing>
-    </bpmn:task>
-    <bpmn:task id="Task_2" name="Confirm the code received by mail">
-      <bpmn:incoming>Flow_2</bpmn:incoming>
-      <bpmn:outgoing>Flow_3</bpmn:outgoing>
-    </bpmn:task>
-    <bpmn:task id="Task_3" name="Download for PC or Mac">
+      <bpmn:incoming>Flow_Sub_Discover_Sub_Account</bpmn:incoming>
+      <bpmn:outgoing>Flow_Sub_Account_Task_Download</bpmn:outgoing>
+      <bpmn:startEvent id="A_start" name="Wants to download">
+        <bpmn:outgoing>Flow_A_start_A_details</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:task id="A_details" name="Enter name, company and email">
+        <bpmn:extensionElements>
+          <archmeta:ref element="account-and-sign-in" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_A_start_A_details</bpmn:incoming>
+        <bpmn:outgoing>Flow_A_details_A_code</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:task id="A_code" name="Receive a code by mail">
+        <bpmn:extensionElements>
+          <archmeta:ref element="email-service" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_A_details_A_code</bpmn:incoming>
+        <bpmn:outgoing>Flow_A_code_A_enter</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:task id="A_enter" name="Enter the code">
+        <bpmn:extensionElements>
+          <archmeta:ref element="account-and-sign-in" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_A_code_A_enter</bpmn:incoming>
+        <bpmn:outgoing>Flow_A_enter_A_end</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:endEvent id="A_end" name="Account confirmed">
+        <bpmn:incoming>Flow_A_enter_A_end</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_A_start_A_details" sourceRef="A_start" targetRef="A_details" />
+      <bpmn:sequenceFlow id="Flow_A_details_A_code" sourceRef="A_details" targetRef="A_code" />
+      <bpmn:sequenceFlow id="Flow_A_code_A_enter" sourceRef="A_code" targetRef="A_enter" />
+      <bpmn:sequenceFlow id="Flow_A_enter_A_end" sourceRef="A_enter" targetRef="A_end" />
+    </bpmn:subProcess>
+    <bpmn:task id="Task_Download" name="Download for PC or Mac">
       <bpmn:extensionElements>
         <archmeta:ref element="software-download" />
       </bpmn:extensionElements>
-      <bpmn:incoming>Flow_3</bpmn:incoming>
-      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+      <bpmn:incoming>Flow_Sub_Account_Task_Download</bpmn:incoming>
+      <bpmn:outgoing>Flow_Task_Download_Task_Deliver</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:task id="Task_4" name="Install and open a repository">
-      <bpmn:incoming>Flow_4</bpmn:incoming>
-      <bpmn:outgoing>Flow_5</bpmn:outgoing>
+    <bpmn:task id="Task_Deliver" name="Deliver the package, free licence inside">
+      <bpmn:extensionElements>
+        <archmeta:ref element="download-page" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_Task_Download_Task_Deliver</bpmn:incoming>
+      <bpmn:outgoing>Flow_Task_Deliver_Sub_Install</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:endEvent id="End_1" name="First view drawn">
-      <bpmn:incoming>Flow_5</bpmn:incoming>
+    <bpmn:subProcess id="Sub_Install" name="Install ArchMeta">
+      <bpmn:extensionElements>
+        <archmeta:ref element="install-archmeta" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_Task_Deliver_Sub_Install</bpmn:incoming>
+      <bpmn:outgoing>Flow_Sub_Install_Sub_FirstModel</bpmn:outgoing>
+      <bpmn:startEvent id="I_start" name="Download in hand">
+        <bpmn:outgoing>Flow_I_start_I_os</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:exclusiveGateway id="I_os" name="PC or Mac?">
+        <bpmn:incoming>Flow_I_start_I_os</bpmn:incoming>
+        <bpmn:outgoing>Flow_I_os_I_dmg</bpmn:outgoing>
+        <bpmn:outgoing>Flow_I_os_I_unzip</bpmn:outgoing>
+      </bpmn:exclusiveGateway>
+      <bpmn:task id="I_dmg" name="Open the disk image">
+        <bpmn:incoming>Flow_I_os_I_dmg</bpmn:incoming>
+        <bpmn:outgoing>Flow_I_dmg_I_drag</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:task id="I_drag" name="Drag ArchMeta and ArchMeta Publish to Applications">
+        <bpmn:incoming>Flow_I_dmg_I_drag</bpmn:incoming>
+        <bpmn:outgoing>Flow_I_drag_I_launch</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:task id="I_launch" name="Open ArchMeta from Launchpad">
+        <bpmn:extensionElements>
+          <archmeta:ref element="desktop-launcher" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_I_drag_I_launch</bpmn:incoming>
+        <bpmn:outgoing>Flow_I_launch_I_join</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:task id="I_unzip" name="Unzip the download">
+        <bpmn:incoming>Flow_I_os_I_unzip</bpmn:incoming>
+        <bpmn:outgoing>Flow_I_unzip_I_run</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:task id="I_run" name="Start ArchMeta">
+        <bpmn:extensionElements>
+          <archmeta:ref element="desktop-launcher" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_I_unzip_I_run</bpmn:incoming>
+        <bpmn:outgoing>Flow_I_run_I_allow</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:task id="I_allow" name="Allow the first run if Windows asks">
+        <bpmn:incoming>Flow_I_run_I_allow</bpmn:incoming>
+        <bpmn:outgoing>Flow_I_allow_I_join</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:exclusiveGateway id="I_join" name="">
+        <bpmn:incoming>Flow_I_launch_I_join</bpmn:incoming>
+        <bpmn:incoming>Flow_I_allow_I_join</bpmn:incoming>
+        <bpmn:outgoing>Flow_I_join_I_open</bpmn:outgoing>
+      </bpmn:exclusiveGateway>
+      <bpmn:task id="I_open" name="ArchMeta opens its window">
+        <bpmn:extensionElements>
+          <archmeta:ref element="desktop-launcher" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_I_join_I_open</bpmn:incoming>
+        <bpmn:outgoing>Flow_I_open_I_end</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:endEvent id="I_end" name="App open">
+        <bpmn:incoming>Flow_I_open_I_end</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_I_start_I_os" sourceRef="I_start" targetRef="I_os" />
+      <bpmn:sequenceFlow id="Flow_I_os_I_dmg" name="Mac" sourceRef="I_os" targetRef="I_dmg" />
+      <bpmn:sequenceFlow id="Flow_I_os_I_unzip" name="PC" sourceRef="I_os" targetRef="I_unzip" />
+      <bpmn:sequenceFlow id="Flow_I_dmg_I_drag" sourceRef="I_dmg" targetRef="I_drag" />
+      <bpmn:sequenceFlow id="Flow_I_drag_I_launch" sourceRef="I_drag" targetRef="I_launch" />
+      <bpmn:sequenceFlow id="Flow_I_unzip_I_run" sourceRef="I_unzip" targetRef="I_run" />
+      <bpmn:sequenceFlow id="Flow_I_run_I_allow" sourceRef="I_run" targetRef="I_allow" />
+      <bpmn:sequenceFlow id="Flow_I_launch_I_join" sourceRef="I_launch" targetRef="I_join" />
+      <bpmn:sequenceFlow id="Flow_I_allow_I_join" sourceRef="I_allow" targetRef="I_join" />
+      <bpmn:sequenceFlow id="Flow_I_join_I_open" sourceRef="I_join" targetRef="I_open" />
+      <bpmn:sequenceFlow id="Flow_I_open_I_end" sourceRef="I_open" targetRef="I_end" />
+    </bpmn:subProcess>
+    <bpmn:subProcess id="Sub_FirstModel" name="Create a first model">
+      <bpmn:extensionElements>
+        <archmeta:ref element="create-a-first-model" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_Sub_Install_Sub_FirstModel</bpmn:incoming>
+      <bpmn:outgoing>Flow_Sub_FirstModel_Task_Work</bpmn:outgoing>
+      <bpmn:startEvent id="F_start" name="App open">
+        <bpmn:outgoing>Flow_F_start_F_choose</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:task id="F_choose" name="Choose a folder for the model">
+        <bpmn:extensionElements>
+          <archmeta:ref element="desktop-launcher" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_F_start_F_choose</bpmn:incoming>
+        <bpmn:outgoing>Flow_F_choose_F_setup</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:task id="F_setup" name="ArchMeta sets up the folder">
+        <bpmn:extensionElements>
+          <archmeta:ref element="kernel" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_F_choose_F_setup</bpmn:incoming>
+        <bpmn:outgoing>Flow_F_setup_F_ask</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:task id="F_ask" name="Ask Claude to describe the organisation">
+        <bpmn:incoming>Flow_F_setup_F_ask</bpmn:incoming>
+        <bpmn:outgoing>Flow_F_ask_F_write</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:task id="F_write" name="Claude writes the .arch files">
+        <bpmn:extensionElements>
+          <archmeta:ref element="model-authoring" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_F_ask_F_write</bpmn:incoming>
+        <bpmn:outgoing>Flow_F_write_F_reload</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:task id="F_reload" name="Reload the model">
+        <bpmn:extensionElements>
+          <archmeta:ref element="kernel" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_F_write_F_reload</bpmn:incoming>
+        <bpmn:incoming>Flow_F_fix_F_reload</bpmn:incoming>
+        <bpmn:outgoing>Flow_F_reload_F_clean</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:exclusiveGateway id="F_clean" name="Diagnostics clean?">
+        <bpmn:incoming>Flow_F_reload_F_clean</bpmn:incoming>
+        <bpmn:outgoing>Flow_F_clean_F_view</bpmn:outgoing>
+        <bpmn:outgoing>Flow_F_clean_F_fix</bpmn:outgoing>
+      </bpmn:exclusiveGateway>
+      <bpmn:task id="F_fix" name="Ask Claude to fix what the report lists">
+        <bpmn:incoming>Flow_F_clean_F_fix</bpmn:incoming>
+        <bpmn:outgoing>Flow_F_fix_F_reload</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:task id="F_view" name="Draw a first view">
+        <bpmn:extensionElements>
+          <archmeta:ref element="viewer" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_F_clean_F_view</bpmn:incoming>
+        <bpmn:outgoing>Flow_F_view_F_end</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:endEvent id="F_end" name="First view drawn">
+        <bpmn:incoming>Flow_F_view_F_end</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_F_start_F_choose" sourceRef="F_start" targetRef="F_choose" />
+      <bpmn:sequenceFlow id="Flow_F_choose_F_setup" sourceRef="F_choose" targetRef="F_setup" />
+      <bpmn:sequenceFlow id="Flow_F_setup_F_ask" sourceRef="F_setup" targetRef="F_ask" />
+      <bpmn:sequenceFlow id="Flow_F_ask_F_write" sourceRef="F_ask" targetRef="F_write" />
+      <bpmn:sequenceFlow id="Flow_F_write_F_reload" sourceRef="F_write" targetRef="F_reload" />
+      <bpmn:sequenceFlow id="Flow_F_reload_F_clean" sourceRef="F_reload" targetRef="F_clean" />
+      <bpmn:sequenceFlow id="Flow_F_clean_F_view" name="Yes" sourceRef="F_clean" targetRef="F_view" />
+      <bpmn:sequenceFlow id="Flow_F_clean_F_fix" name="No" sourceRef="F_clean" targetRef="F_fix" />
+      <bpmn:sequenceFlow id="Flow_F_fix_F_reload" sourceRef="F_fix" targetRef="F_reload" />
+      <bpmn:sequenceFlow id="Flow_F_view_F_end" sourceRef="F_view" targetRef="F_end" />
+    </bpmn:subProcess>
+    <bpmn:task id="Task_Work" name="Work on the model during the year">
+      <bpmn:extensionElements>
+        <archmeta:ref element="model-authoring" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_Sub_FirstModel_Task_Work</bpmn:incoming>
+      <bpmn:outgoing>Flow_Task_Work_Timer_Expiry</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:intermediateCatchEvent id="Timer_Expiry" name="The free licence expires">
+      <bpmn:incoming>Flow_Task_Work_Timer_Expiry</bpmn:incoming>
+      <bpmn:outgoing>Flow_Timer_Expiry_Task_ReadOnly</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="Timer_Expiry_def" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:task id="Task_ReadOnly" name="Refuse saving and publishing, keep reading">
+      <bpmn:extensionElements>
+        <archmeta:ref element="licensing" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_Timer_Expiry_Task_ReadOnly</bpmn:incoming>
+      <bpmn:outgoing>Flow_Task_ReadOnly_Gw_Continue</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Gw_Continue" name="Keep working in ArchMeta?">
+      <bpmn:incoming>Flow_Task_ReadOnly_Gw_Continue</bpmn:incoming>
+      <bpmn:outgoing>Flow_Gw_Continue_Task_Ask</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Gw_Continue_End_Kept</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Task_Ask" name="Ask for the paid version">
+      <bpmn:incoming>Flow_Gw_Continue_Task_Ask</bpmn:incoming>
+      <bpmn:outgoing>Flow_Task_Ask_End_Paid</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_Paid" name="Moves to the paid version">
+      <bpmn:incoming>Flow_Task_Ask_End_Paid</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:sequenceFlow id="Flow_1" sourceRef="Start_1" targetRef="Task_1" />
-    <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_1" targetRef="Task_2" />
-    <bpmn:sequenceFlow id="Flow_3" sourceRef="Task_2" targetRef="Task_3" />
-    <bpmn:sequenceFlow id="Flow_4" sourceRef="Task_3" targetRef="Task_4" />
-    <bpmn:sequenceFlow id="Flow_5" sourceRef="Task_4" targetRef="End_1" />
+    <bpmn:endEvent id="End_Kept" name="Keeps the model to read">
+      <bpmn:incoming>Flow_Gw_Continue_End_Kept</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:startEvent id="Start_Release" name="A version is ready">
+      <bpmn:outgoing>Flow_Start_Release_Sub_Release</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:subProcess id="Sub_Release" name="Release with the free licence">
+      <bpmn:extensionElements>
+        <archmeta:ref element="release-a-version" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_Start_Release_Sub_Release</bpmn:incoming>
+      <bpmn:outgoing>Flow_Sub_Release_Task_Publish</bpmn:outgoing>
+      <bpmn:startEvent id="R_start" name="A version is ready">
+        <bpmn:outgoing>Flow_R_start_R_build</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:task id="R_build" name="Build the PC and Mac packages">
+        <bpmn:extensionElements>
+          <archmeta:ref element="build-pipeline" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_R_start_R_build</bpmn:incoming>
+        <bpmn:outgoing>Flow_R_build_R_sign</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:task id="R_sign" name="Sign the free licence under MFA, expiry one year on">
+        <bpmn:extensionElements>
+          <archmeta:ref element="sign-the-free-licence" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_R_build_R_sign</bpmn:incoming>
+        <bpmn:outgoing>Flow_R_sign_R_check</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:task id="R_check" name="Check the licence with the Kernel">
+        <bpmn:extensionElements>
+          <archmeta:ref element="kernel" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_R_sign_R_check</bpmn:incoming>
+        <bpmn:outgoing>Flow_R_check_R_put</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:task id="R_put" name="Put the free licence in both packages">
+        <bpmn:extensionElements>
+          <archmeta:ref element="release-package" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_R_check_R_put</bpmn:incoming>
+        <bpmn:outgoing>Flow_R_put_R_notarize</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:task id="R_notarize" name="Sign and notarize the Mac disk image">
+        <bpmn:extensionElements>
+          <archmeta:ref element="build-pipeline" />
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_R_put_R_notarize</bpmn:incoming>
+        <bpmn:outgoing>Flow_R_notarize_R_test</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:task id="R_test" name="Test on PC and Mac">
+        <bpmn:incoming>Flow_R_notarize_R_test</bpmn:incoming>
+        <bpmn:outgoing>Flow_R_test_R_end</bpmn:outgoing>
+      </bpmn:task>
+      <bpmn:endEvent id="R_end" name="Packages ready">
+        <bpmn:incoming>Flow_R_test_R_end</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_R_start_R_build" sourceRef="R_start" targetRef="R_build" />
+      <bpmn:sequenceFlow id="Flow_R_build_R_sign" sourceRef="R_build" targetRef="R_sign" />
+      <bpmn:sequenceFlow id="Flow_R_sign_R_check" sourceRef="R_sign" targetRef="R_check" />
+      <bpmn:sequenceFlow id="Flow_R_check_R_put" sourceRef="R_check" targetRef="R_put" />
+      <bpmn:sequenceFlow id="Flow_R_put_R_notarize" sourceRef="R_put" targetRef="R_notarize" />
+      <bpmn:sequenceFlow id="Flow_R_notarize_R_test" sourceRef="R_notarize" targetRef="R_test" />
+      <bpmn:sequenceFlow id="Flow_R_test_R_end" sourceRef="R_test" targetRef="R_end" />
+    </bpmn:subProcess>
+    <bpmn:task id="Task_Publish" name="Publish the packages on the download page">
+      <bpmn:extensionElements>
+        <archmeta:ref element="download-store" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_Sub_Release_Task_Publish</bpmn:incoming>
+      <bpmn:outgoing>Flow_Task_Publish_End_Available</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_Available" name="Download available">
+      <bpmn:incoming>Flow_Task_Publish_End_Available</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_Start_Visitor_Sub_Discover" sourceRef="Start_Visitor" targetRef="Sub_Discover" />
+    <bpmn:sequenceFlow id="Flow_Sub_Discover_Sub_Account" sourceRef="Sub_Discover" targetRef="Sub_Account" />
+    <bpmn:sequenceFlow id="Flow_Sub_Account_Task_Download" sourceRef="Sub_Account" targetRef="Task_Download" />
+    <bpmn:sequenceFlow id="Flow_Task_Download_Task_Deliver" sourceRef="Task_Download" targetRef="Task_Deliver" />
+    <bpmn:sequenceFlow id="Flow_Task_Deliver_Sub_Install" sourceRef="Task_Deliver" targetRef="Sub_Install" />
+    <bpmn:sequenceFlow id="Flow_Sub_Install_Sub_FirstModel" sourceRef="Sub_Install" targetRef="Sub_FirstModel" />
+    <bpmn:sequenceFlow id="Flow_Sub_FirstModel_Task_Work" sourceRef="Sub_FirstModel" targetRef="Task_Work" />
+    <bpmn:sequenceFlow id="Flow_Task_Work_Timer_Expiry" sourceRef="Task_Work" targetRef="Timer_Expiry" />
+    <bpmn:sequenceFlow id="Flow_Timer_Expiry_Task_ReadOnly" sourceRef="Timer_Expiry" targetRef="Task_ReadOnly" />
+    <bpmn:sequenceFlow id="Flow_Task_ReadOnly_Gw_Continue" sourceRef="Task_ReadOnly" targetRef="Gw_Continue" />
+    <bpmn:sequenceFlow id="Flow_Gw_Continue_Task_Ask" name="Yes" sourceRef="Gw_Continue" targetRef="Task_Ask" />
+    <bpmn:sequenceFlow id="Flow_Task_Ask_End_Paid" sourceRef="Task_Ask" targetRef="End_Paid" />
+    <bpmn:sequenceFlow id="Flow_Gw_Continue_End_Kept" name="No" sourceRef="Gw_Continue" targetRef="End_Kept" />
+    <bpmn:sequenceFlow id="Flow_Start_Release_Sub_Release" sourceRef="Start_Release" targetRef="Sub_Release" />
+    <bpmn:sequenceFlow id="Flow_Sub_Release_Task_Publish" sourceRef="Sub_Release" targetRef="Task_Publish" />
+    <bpmn:sequenceFlow id="Flow_Task_Publish_End_Available" sourceRef="Task_Publish" targetRef="End_Available" />
+    <bpmn:textAnnotation id="Note_Expiry">
+      <bpmn:text>One licence for everyone: every copy expires on the same day, one year after B9 signed it.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Assoc_Expiry" sourceRef="Note_Expiry" targetRef="Timer_Expiry" />
   </bpmn:process>
   <bpmndi:BPMNDiagram id="Diagram_1">
-    <bpmndi:BPMNPlane id="Plane_1" bpmnElement="Process_1">
-      <bpmndi:BPMNShape id="Start_1_di" bpmnElement="Start_1">
-        <dc:Bounds x="152" y="242" width="36" height="36" />
+    <bpmndi:BPMNPlane id="Plane_1" bpmnElement="Collaboration_1">
+      <bpmndi:BPMNShape id="Participant_1_di" bpmnElement="Participant_1" isHorizontal="true">
+        <dc:Bounds x="100" y="60" width="1560" height="680" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Customer_di" bpmnElement="Lane_Customer" isHorizontal="true">
+        <dc:Bounds x="130" y="60" width="1530" height="200" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Website_di" bpmnElement="Lane_Website" isHorizontal="true">
+        <dc:Bounds x="130" y="260" width="1530" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_App_di" bpmnElement="Lane_App" isHorizontal="true">
+        <dc:Bounds x="130" y="420" width="1530" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Founder_di" bpmnElement="Lane_Founder" isHorizontal="true">
+        <dc:Bounds x="130" y="580" width="1530" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_Visitor_di" bpmnElement="Start_Visitor">
+        <dc:Bounds x="180" y="142" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="120" y="285" width="100" height="27" />
+          <dc:Bounds x="143" y="184" width="110" height="40" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_1_di" bpmnElement="Task_1">
-        <dc:Bounds x="248" y="220" width="110" height="80" />
+      <bpmndi:BPMNShape id="Sub_Discover_di" bpmnElement="Sub_Discover" isExpanded="false">
+        <dc:Bounds x="260" y="120" width="110" height="80" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_2_di" bpmnElement="Task_2">
-        <dc:Bounds x="418" y="220" width="110" height="80" />
+      <bpmndi:BPMNShape id="Sub_Account_di" bpmnElement="Sub_Account" isExpanded="false">
+        <dc:Bounds x="400" y="120" width="110" height="80" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_3_di" bpmnElement="Task_3">
-        <dc:Bounds x="588" y="220" width="110" height="80" />
+      <bpmndi:BPMNShape id="Task_Download_di" bpmnElement="Task_Download">
+        <dc:Bounds x="540" y="120" width="110" height="80" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_4_di" bpmnElement="Task_4">
-        <dc:Bounds x="758" y="220" width="110" height="80" />
+      <bpmndi:BPMNShape id="Task_Deliver_di" bpmnElement="Task_Deliver">
+        <dc:Bounds x="540" y="300" width="110" height="80" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="End_1_di" bpmnElement="End_1">
-        <dc:Bounds x="928" y="242" width="36" height="36" />
+      <bpmndi:BPMNShape id="Sub_Install_di" bpmnElement="Sub_Install" isExpanded="false">
+        <dc:Bounds x="700" y="120" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Sub_FirstModel_di" bpmnElement="Sub_FirstModel" isExpanded="false">
+        <dc:Bounds x="840" y="120" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Work_di" bpmnElement="Task_Work">
+        <dc:Bounds x="980" y="120" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Timer_Expiry_di" bpmnElement="Timer_Expiry">
+        <dc:Bounds x="1017" y="482" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="896" y="285" width="100" height="27" />
+          <dc:Bounds x="980" y="524" width="110" height="40" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1">
-        <di:waypoint x="188" y="260" />
-        <di:waypoint x="248" y="260" />
+      <bpmndi:BPMNShape id="Task_ReadOnly_di" bpmnElement="Task_ReadOnly">
+        <dc:Bounds x="1110" y="460" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gw_Continue_di" bpmnElement="Gw_Continue">
+        <dc:Bounds x="1265" y="135" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1160" y="140" width="95" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Ask_di" bpmnElement="Task_Ask">
+        <dc:Bounds x="1365" y="120" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_Paid_di" bpmnElement="End_Paid">
+        <dc:Bounds x="1530" y="142" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1493" y="184" width="110" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_Kept_di" bpmnElement="End_Kept">
+        <dc:Bounds x="1530" y="72" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1493" y="114" width="110" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_Release_di" bpmnElement="Start_Release">
+        <dc:Bounds x="180" y="642" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="143" y="684" width="110" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Sub_Release_di" bpmnElement="Sub_Release" isExpanded="false">
+        <dc:Bounds x="260" y="620" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Publish_di" bpmnElement="Task_Publish">
+        <dc:Bounds x="400" y="620" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_Available_di" bpmnElement="End_Available">
+        <dc:Bounds x="565" y="642" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="528" y="684" width="110" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_Start_Visitor_Sub_Discover_di" bpmnElement="Flow_Start_Visitor_Sub_Discover">
+        <di:waypoint x="216" y="160" />
+        <di:waypoint x="260" y="160" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2">
-        <di:waypoint x="358" y="260" />
-        <di:waypoint x="418" y="260" />
+      <bpmndi:BPMNEdge id="Flow_Sub_Discover_Sub_Account_di" bpmnElement="Flow_Sub_Discover_Sub_Account">
+        <di:waypoint x="370" y="160" />
+        <di:waypoint x="400" y="160" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3">
-        <di:waypoint x="528" y="260" />
-        <di:waypoint x="588" y="260" />
+      <bpmndi:BPMNEdge id="Flow_Sub_Account_Task_Download_di" bpmnElement="Flow_Sub_Account_Task_Download">
+        <di:waypoint x="510" y="160" />
+        <di:waypoint x="540" y="160" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4">
-        <di:waypoint x="698" y="260" />
-        <di:waypoint x="758" y="260" />
+      <bpmndi:BPMNEdge id="Flow_Task_Download_Task_Deliver_di" bpmnElement="Flow_Task_Download_Task_Deliver">
+        <di:waypoint x="595" y="200" />
+        <di:waypoint x="595" y="300" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5">
-        <di:waypoint x="868" y="260" />
-        <di:waypoint x="928" y="260" />
+      <bpmndi:BPMNEdge id="Flow_Task_Deliver_Sub_Install_di" bpmnElement="Flow_Task_Deliver_Sub_Install">
+        <di:waypoint x="650" y="340" />
+        <di:waypoint x="755" y="340" />
+        <di:waypoint x="755" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Sub_Install_Sub_FirstModel_di" bpmnElement="Flow_Sub_Install_Sub_FirstModel">
+        <di:waypoint x="810" y="160" />
+        <di:waypoint x="840" y="160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Sub_FirstModel_Task_Work_di" bpmnElement="Flow_Sub_FirstModel_Task_Work">
+        <di:waypoint x="950" y="160" />
+        <di:waypoint x="980" y="160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Task_Work_Timer_Expiry_di" bpmnElement="Flow_Task_Work_Timer_Expiry">
+        <di:waypoint x="1035" y="200" />
+        <di:waypoint x="1035" y="482" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Timer_Expiry_Task_ReadOnly_di" bpmnElement="Flow_Timer_Expiry_Task_ReadOnly">
+        <di:waypoint x="1053" y="500" />
+        <di:waypoint x="1110" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Task_ReadOnly_Gw_Continue_di" bpmnElement="Flow_Task_ReadOnly_Gw_Continue">
+        <di:waypoint x="1220" y="500" />
+        <di:waypoint x="1290" y="500" />
+        <di:waypoint x="1290" y="185" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Gw_Continue_Task_Ask_di" bpmnElement="Flow_Gw_Continue_Task_Ask">
+        <di:waypoint x="1315" y="160" />
+        <di:waypoint x="1365" y="160" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1326" y="136" width="40" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Task_Ask_End_Paid_di" bpmnElement="Flow_Task_Ask_End_Paid">
+        <di:waypoint x="1475" y="160" />
+        <di:waypoint x="1530" y="160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Gw_Continue_End_Kept_di" bpmnElement="Flow_Gw_Continue_End_Kept">
+        <di:waypoint x="1290" y="135" />
+        <di:waypoint x="1290" y="90" />
+        <di:waypoint x="1530" y="90" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1296" y="66" width="40" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Start_Release_Sub_Release_di" bpmnElement="Flow_Start_Release_Sub_Release">
+        <di:waypoint x="216" y="660" />
+        <di:waypoint x="260" y="660" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Sub_Release_Task_Publish_di" bpmnElement="Flow_Sub_Release_Task_Publish">
+        <di:waypoint x="370" y="660" />
+        <di:waypoint x="400" y="660" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Task_Publish_End_Available_di" bpmnElement="Flow_Task_Publish_End_Available">
+        <di:waypoint x="510" y="660" />
+        <di:waypoint x="565" y="660" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Note_Expiry_di" bpmnElement="Note_Expiry">
+        <dc:Bounds x="1060" y="280" width="200" height="75" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Assoc_Expiry_di" bpmnElement="Assoc_Expiry">
+        <di:waypoint x="1090" y="345" />
+        <di:waypoint x="1045" y="485" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram id="Diagram_Sub_Discover">
+    <bpmndi:BPMNPlane id="Plane_Sub_Discover" bpmnElement="Sub_Discover">
+      <bpmndi:BPMNShape id="D_start_di" bpmnElement="D_start">
+        <dc:Bounds x="150" y="222" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="113" y="264" width="110" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="D_home_di" bpmnElement="D_home">
+        <dc:Bounds x="226" y="200" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="D_sample_di" bpmnElement="D_sample">
+        <dc:Bounds x="376" y="200" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="D_guide_di" bpmnElement="D_guide">
+        <dc:Bounds x="526" y="200" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="D_end_di" bpmnElement="D_end">
+        <dc:Bounds x="676" y="222" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="639" y="264" width="110" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_D_start_D_home_di" bpmnElement="Flow_D_start_D_home">
+        <di:waypoint x="186" y="240" />
+        <di:waypoint x="226" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_D_home_D_sample_di" bpmnElement="Flow_D_home_D_sample">
+        <di:waypoint x="336" y="240" />
+        <di:waypoint x="376" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_D_sample_D_guide_di" bpmnElement="Flow_D_sample_D_guide">
+        <di:waypoint x="486" y="240" />
+        <di:waypoint x="526" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_D_guide_D_end_di" bpmnElement="Flow_D_guide_D_end">
+        <di:waypoint x="636" y="240" />
+        <di:waypoint x="676" y="240" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram id="Diagram_Sub_Account">
+    <bpmndi:BPMNPlane id="Plane_Sub_Account" bpmnElement="Sub_Account">
+      <bpmndi:BPMNShape id="A_start_di" bpmnElement="A_start">
+        <dc:Bounds x="150" y="222" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="113" y="264" width="110" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A_details_di" bpmnElement="A_details">
+        <dc:Bounds x="226" y="200" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A_code_di" bpmnElement="A_code">
+        <dc:Bounds x="376" y="200" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A_enter_di" bpmnElement="A_enter">
+        <dc:Bounds x="526" y="200" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="A_end_di" bpmnElement="A_end">
+        <dc:Bounds x="676" y="222" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="639" y="264" width="110" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_A_start_A_details_di" bpmnElement="Flow_A_start_A_details">
+        <di:waypoint x="186" y="240" />
+        <di:waypoint x="226" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_A_details_A_code_di" bpmnElement="Flow_A_details_A_code">
+        <di:waypoint x="336" y="240" />
+        <di:waypoint x="376" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_A_code_A_enter_di" bpmnElement="Flow_A_code_A_enter">
+        <di:waypoint x="486" y="240" />
+        <di:waypoint x="526" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_A_enter_A_end_di" bpmnElement="Flow_A_enter_A_end">
+        <di:waypoint x="636" y="240" />
+        <di:waypoint x="676" y="240" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram id="Diagram_Sub_Install">
+    <bpmndi:BPMNPlane id="Plane_Sub_Install" bpmnElement="Sub_Install">
+      <bpmndi:BPMNShape id="I_start_di" bpmnElement="I_start">
+        <dc:Bounds x="150" y="222" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="113" y="264" width="110" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_os_di" bpmnElement="I_os">
+        <dc:Bounds x="250" y="215" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="175" y="180" width="80" height="30" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_dmg_di" bpmnElement="I_dmg">
+        <dc:Bounds x="360" y="100" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_drag_di" bpmnElement="I_drag">
+        <dc:Bounds x="510" y="100" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_launch_di" bpmnElement="I_launch">
+        <dc:Bounds x="660" y="100" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_unzip_di" bpmnElement="I_unzip">
+        <dc:Bounds x="360" y="300" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_run_di" bpmnElement="I_run">
+        <dc:Bounds x="510" y="300" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_allow_di" bpmnElement="I_allow">
+        <dc:Bounds x="660" y="300" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_join_di" bpmnElement="I_join">
+        <dc:Bounds x="830" y="215" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="800" y="271" width="110" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_open_di" bpmnElement="I_open">
+        <dc:Bounds x="920" y="200" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="I_end_di" bpmnElement="I_end">
+        <dc:Bounds x="1080" y="222" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1043" y="264" width="110" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_I_start_I_os_di" bpmnElement="Flow_I_start_I_os">
+        <di:waypoint x="186" y="240" />
+        <di:waypoint x="250" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_I_os_I_dmg_di" bpmnElement="Flow_I_os_I_dmg">
+        <di:waypoint x="275" y="215" />
+        <di:waypoint x="275" y="140" />
+        <di:waypoint x="360" y="140" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="281" y="116" width="40" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_I_os_I_unzip_di" bpmnElement="Flow_I_os_I_unzip">
+        <di:waypoint x="275" y="265" />
+        <di:waypoint x="275" y="340" />
+        <di:waypoint x="360" y="340" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="281" y="316" width="40" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_I_dmg_I_drag_di" bpmnElement="Flow_I_dmg_I_drag">
+        <di:waypoint x="470" y="140" />
+        <di:waypoint x="510" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_I_drag_I_launch_di" bpmnElement="Flow_I_drag_I_launch">
+        <di:waypoint x="620" y="140" />
+        <di:waypoint x="660" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_I_unzip_I_run_di" bpmnElement="Flow_I_unzip_I_run">
+        <di:waypoint x="470" y="340" />
+        <di:waypoint x="510" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_I_run_I_allow_di" bpmnElement="Flow_I_run_I_allow">
+        <di:waypoint x="620" y="340" />
+        <di:waypoint x="660" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_I_launch_I_join_di" bpmnElement="Flow_I_launch_I_join">
+        <di:waypoint x="770" y="140" />
+        <di:waypoint x="855" y="140" />
+        <di:waypoint x="855" y="215" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_I_allow_I_join_di" bpmnElement="Flow_I_allow_I_join">
+        <di:waypoint x="770" y="340" />
+        <di:waypoint x="855" y="340" />
+        <di:waypoint x="855" y="265" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_I_join_I_open_di" bpmnElement="Flow_I_join_I_open">
+        <di:waypoint x="880" y="240" />
+        <di:waypoint x="920" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_I_open_I_end_di" bpmnElement="Flow_I_open_I_end">
+        <di:waypoint x="1030" y="240" />
+        <di:waypoint x="1080" y="240" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram id="Diagram_Sub_FirstModel">
+    <bpmndi:BPMNPlane id="Plane_Sub_FirstModel" bpmnElement="Sub_FirstModel">
+      <bpmndi:BPMNShape id="F_start_di" bpmnElement="F_start">
+        <dc:Bounds x="150" y="222" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="113" y="264" width="110" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_choose_di" bpmnElement="F_choose">
+        <dc:Bounds x="210" y="200" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_setup_di" bpmnElement="F_setup">
+        <dc:Bounds x="360" y="200" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_ask_di" bpmnElement="F_ask">
+        <dc:Bounds x="510" y="200" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_write_di" bpmnElement="F_write">
+        <dc:Bounds x="660" y="200" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_reload_di" bpmnElement="F_reload">
+        <dc:Bounds x="810" y="200" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_clean_di" bpmnElement="F_clean">
+        <dc:Bounds x="975" y="215" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="945" y="180" width="110" height="30" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_fix_di" bpmnElement="F_fix">
+        <dc:Bounds x="945" y="340" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_view_di" bpmnElement="F_view">
+        <dc:Bounds x="1065" y="200" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="F_end_di" bpmnElement="F_end">
+        <dc:Bounds x="1225" y="222" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1188" y="264" width="110" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_F_start_F_choose_di" bpmnElement="Flow_F_start_F_choose">
+        <di:waypoint x="186" y="240" />
+        <di:waypoint x="210" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_F_choose_F_setup_di" bpmnElement="Flow_F_choose_F_setup">
+        <di:waypoint x="320" y="240" />
+        <di:waypoint x="360" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_F_setup_F_ask_di" bpmnElement="Flow_F_setup_F_ask">
+        <di:waypoint x="470" y="240" />
+        <di:waypoint x="510" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_F_ask_F_write_di" bpmnElement="Flow_F_ask_F_write">
+        <di:waypoint x="620" y="240" />
+        <di:waypoint x="660" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_F_write_F_reload_di" bpmnElement="Flow_F_write_F_reload">
+        <di:waypoint x="770" y="240" />
+        <di:waypoint x="810" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_F_reload_F_clean_di" bpmnElement="Flow_F_reload_F_clean">
+        <di:waypoint x="920" y="240" />
+        <di:waypoint x="975" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_F_clean_F_view_di" bpmnElement="Flow_F_clean_F_view">
+        <di:waypoint x="1025" y="240" />
+        <di:waypoint x="1065" y="240" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1031" y="216" width="40" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_F_clean_F_fix_di" bpmnElement="Flow_F_clean_F_fix">
+        <di:waypoint x="1000" y="265" />
+        <di:waypoint x="1000" y="340" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="986" y="278.5" width="40" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_F_fix_F_reload_di" bpmnElement="Flow_F_fix_F_reload">
+        <di:waypoint x="945" y="380" />
+        <di:waypoint x="865" y="380" />
+        <di:waypoint x="865" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_F_view_F_end_di" bpmnElement="Flow_F_view_F_end">
+        <di:waypoint x="1175" y="240" />
+        <di:waypoint x="1225" y="240" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram id="Diagram_Sub_Release">
+    <bpmndi:BPMNPlane id="Plane_Sub_Release" bpmnElement="Sub_Release">
+      <bpmndi:BPMNShape id="R_start_di" bpmnElement="R_start">
+        <dc:Bounds x="150" y="222" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="113" y="264" width="110" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R_build_di" bpmnElement="R_build">
+        <dc:Bounds x="226" y="200" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R_sign_di" bpmnElement="R_sign">
+        <dc:Bounds x="376" y="200" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R_check_di" bpmnElement="R_check">
+        <dc:Bounds x="526" y="200" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R_put_di" bpmnElement="R_put">
+        <dc:Bounds x="676" y="200" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R_notarize_di" bpmnElement="R_notarize">
+        <dc:Bounds x="826" y="200" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R_test_di" bpmnElement="R_test">
+        <dc:Bounds x="976" y="200" width="110" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="R_end_di" bpmnElement="R_end">
+        <dc:Bounds x="1126" y="222" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1089" y="264" width="110" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_R_start_R_build_di" bpmnElement="Flow_R_start_R_build">
+        <di:waypoint x="186" y="240" />
+        <di:waypoint x="226" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_R_build_R_sign_di" bpmnElement="Flow_R_build_R_sign">
+        <di:waypoint x="336" y="240" />
+        <di:waypoint x="376" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_R_sign_R_check_di" bpmnElement="Flow_R_sign_R_check">
+        <di:waypoint x="486" y="240" />
+        <di:waypoint x="526" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_R_check_R_put_di" bpmnElement="Flow_R_check_R_put">
+        <di:waypoint x="636" y="240" />
+        <di:waypoint x="676" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_R_put_R_notarize_di" bpmnElement="Flow_R_put_R_notarize">
+        <di:waypoint x="786" y="240" />
+        <di:waypoint x="826" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_R_notarize_R_test_di" bpmnElement="Flow_R_notarize_R_test">
+        <di:waypoint x="936" y="240" />
+        <di:waypoint x="976" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_R_test_R_end_di" bpmnElement="Flow_R_test_R_end">
+        <di:waypoint x="1086" y="240" />
+        <di:waypoint x="1126" y="240" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
