@@ -1,0 +1,6 @@
+data-point Git-source {
+  description "Link toward Git"
+  hierarchy "Application"
+  type link
+  pattern "https://github.com/BrunoDeutz/archmeta/tree/main/packages/$value"
+}
