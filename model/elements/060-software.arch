@@ -1,17 +1,26 @@
 displayName "Software"
 description "The systems, their containers and the systems outside."
 
+element account-page {
+  type "c4:container"
+  displayName "Account page"
+  description-file "account-page.md"
+  sequence-file "customer-creation-on-the-web.sequence"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
+  }
+}
+
 element archmeta {
   type "c4:softwaresystem"
   displayName "ArchMeta"
   description-file "archmeta.md"
   sequence-file "first-start-of-archmeta.sequence"
-  initiative customers-download-and-shop {
-    view "archmeta"
-    data-points {
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+  view "archmeta"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
 }
 
@@ -25,6 +34,16 @@ element build-pipeline {
   type "c4:softwaresystem"
   displayName "Build pipeline"
   description-file "build-pipeline.md"
+}
+
+element checkout-page {
+  type "c4:container"
+  displayName "Checkout page"
+  description-file "checkout-page.md"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
+  }
 }
 
 element customer-s-identity-provider {
@@ -41,6 +60,26 @@ element desktop-launcher {
   type "c4:container"
   displayName "Desktop launcher"
   description-file "desktop-launcher.md"
+}
+
+element download-page {
+  type "c4:container"
+  displayName "Download page"
+  description-file "download-page.md"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
+  }
+}
+
+element download-store {
+  type "c4:container"
+  displayName "Download store"
+  description-file "download-store.md"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
+  }
 }
 
 element email-service {
@@ -64,10 +103,50 @@ element licence-signer {
   description-file "licence-signer.md"
 }
 
+element licence-store {
+  type "c4:container"
+  displayName "Licence store"
+  description-file "licence-store.md"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
+  }
+}
+
 element licensing {
   type "c4:softwaresystem"
   displayName "Licensing"
   description-file "licensing.md"
+}
+
+element order-service {
+  type "c4:container"
+  displayName "Order service"
+  description-file "order-service.md"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
+  }
+}
+
+element order-store {
+  type "c4:container"
+  displayName "Order store"
+  description-file "order-store.md"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
+  }
+}
+
+element payment-provider {
+  type "c4:externalsystem"
+  displayName "Payment provider"
+  description-file "payment-provider.md"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
+  }
 }
 
 element public-site {
@@ -96,6 +175,17 @@ element shared-kernel {
   data-points {
     initiative "client-server-with-an-identity-provider"
     initiative-date "2027-09-01"
+  }
+}
+
+element shop {
+  type "c4:softwaresystem"
+  displayName "Shop"
+  description-file "shop.md"
+  sequence-file "from-checkout-to-licence.sequence"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
 }
 
@@ -296,359 +386,233 @@ relationship shared-kernel-uses-repository-data {
   }
 }
 
-initiative customers-download-and-shop {
-  element account-page {
-    type "c4:container"
-    displayName "Account page"
-    description-file "account-page.md"
-    sequence-file "customer-creation-on-the-web.sequence"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship account-page-realization-account-and-sign-in {
+  source account-page
+  target account-and-sign-in
+  type "c4:realization"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  element checkout-page {
-    type "c4:container"
-    displayName "Checkout page"
-    description-file "checkout-page.md"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship download-page-realization-software-download {
+  source download-page
+  target software-download
+  type "c4:realization"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  element download-page {
-    type "c4:container"
-    displayName "Download page"
-    description-file "download-page.md"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship order-service-realization-checkout {
+  source order-service
+  target checkout
+  type "c4:realization"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  element download-store {
-    type "c4:container"
-    displayName "Download store"
-    description-file "download-store.md"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship checkout-page-realization-checkout {
+  source checkout-page
+  target checkout
+  type "c4:realization"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  element licence-store {
-    type "c4:container"
-    displayName "Licence store"
-    description-file "licence-store.md"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship order-service-realization-invoicing {
+  source order-service
+  target invoicing
+  type "c4:realization"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  element order-service {
-    type "c4:container"
-    displayName "Order service"
-    description-file "order-service.md"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship public-website-composition-account-page {
+  source public-website
+  target account-page
+  type "archimate:composition"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  element order-store {
-    type "c4:container"
-    displayName "Order store"
-    description-file "order-store.md"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship public-website-composition-download-page {
+  source public-website
+  target download-page
+  type "archimate:composition"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  element payment-provider {
-    type "c4:externalsystem"
-    displayName "Payment provider"
-    description-file "payment-provider.md"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship licensing-composition-licence-store {
+  source licensing
+  target licence-store
+  type "archimate:composition"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  element shop {
-    type "c4:softwaresystem"
-    displayName "Shop"
-    description-file "shop.md"
-    sequence-file "from-checkout-to-licence.sequence"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship build-pipeline-composition-download-store {
+  source build-pipeline
+  target download-store
+  type "archimate:composition"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  relationship account-page-realization-account-and-sign-in {
-    source account-page
-    target account-and-sign-in
-    type "c4:realization"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship shop-composition-checkout-page {
+  source shop
+  target checkout-page
+  type "archimate:composition"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  relationship download-page-realization-software-download {
-    source download-page
-    target software-download
-    type "c4:realization"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship shop-composition-order-service {
+  source shop
+  target order-service
+  type "archimate:composition"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  relationship order-service-realization-checkout {
-    source order-service
-    target checkout
-    type "c4:realization"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship shop-composition-order-store {
+  source shop
+  target order-store
+  type "archimate:composition"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  relationship checkout-page-realization-checkout {
-    source checkout-page
-    target checkout
-    type "c4:realization"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship checkout-page-uses-order-service {
+  source checkout-page
+  target order-service
+  type "c4:uses"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  relationship order-service-realization-invoicing {
-    source order-service
-    target invoicing
-    type "c4:realization"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship order-service-uses-order-store {
+  source order-service
+  target order-store
+  type "c4:uses"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  relationship public-website-composition-account-page {
-    source public-website
-    target account-page
-    type "archimate:composition"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship order-service-uses-payment-provider {
+  source order-service
+  target payment-provider
+  type "c4:uses"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  relationship public-website-composition-download-page {
-    source public-website
-    target download-page
-    type "archimate:composition"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship order-service-uses-licence-signer {
+  source order-service
+  target licence-signer
+  type "c4:uses"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  relationship licensing-composition-licence-store {
-    source licensing
-    target licence-store
-    type "archimate:composition"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship order-service-uses-email-service {
+  source order-service
+  target email-service
+  type "c4:uses"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  relationship build-pipeline-composition-download-store {
-    source build-pipeline
-    target download-store
-    type "archimate:composition"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship licence-signer-uses-licence-store {
+  source licence-signer
+  target licence-store
+  type "c4:uses"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  relationship shop-composition-checkout-page {
-    source shop
-    target checkout-page
-    type "archimate:composition"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship download-page-uses-download-store {
+  source download-page
+  target download-store
+  type "c4:uses"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  relationship shop-composition-order-service {
-    source shop
-    target order-service
-    type "archimate:composition"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship build-job-uses-download-store {
+  source build-job
+  target download-store
+  type "c4:uses"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  relationship shop-composition-order-store {
-    source shop
-    target order-store
-    type "archimate:composition"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship account-page-uses-email-service {
+  source account-page
+  target email-service
+  type "c4:uses"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  relationship checkout-page-uses-order-service {
-    source checkout-page
-    target order-service
-    type "c4:uses"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship order-service-uses-website-data {
+  source order-service
+  target website-data
+  type "data:uses"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  relationship order-service-uses-order-store {
-    source order-service
-    target order-store
-    type "c4:uses"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
-  }
-
-  relationship order-service-uses-payment-provider {
-    source order-service
-    target payment-provider
-    type "c4:uses"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
-  }
-
-  relationship order-service-uses-licence-signer {
-    source order-service
-    target licence-signer
-    type "c4:uses"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
-  }
-
-  relationship order-service-uses-email-service {
-    source order-service
-    target email-service
-    type "c4:uses"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
-  }
-
-  relationship licence-signer-uses-licence-store {
-    source licence-signer
-    target licence-store
-    type "c4:uses"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
-  }
-
-  relationship download-page-uses-download-store {
-    source download-page
-    target download-store
-    type "c4:uses"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
-  }
-
-  relationship build-job-uses-download-store {
-    source build-job
-    target download-store
-    type "c4:uses"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
-  }
-
-  relationship account-page-uses-email-service {
-    source account-page
-    target email-service
-    type "c4:uses"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
-  }
-
-  relationship order-service-uses-website-data {
-    source order-service
-    target website-data
-    type "data:uses"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
-  }
-
-  relationship account-page-uses-website-data {
-    source account-page
-    target website-data
-    type "data:uses"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship account-page-uses-website-data {
+  source account-page
+  target website-data
+  type "data:uses"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
 }
 

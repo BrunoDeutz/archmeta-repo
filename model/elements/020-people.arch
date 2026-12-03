@@ -1,10 +1,10 @@
 displayName "People"
 description "The people the architecture is about, defined once and used at every level."
 
-element visitor {
+element b9-founder {
   type "archimate:businessactor"
-  displayName "Visitor"
-  description-file "visitor.md"
+  displayName "B9 founder"
+  description-file "b9-founder.md"
 }
 
 element customer-architect {
@@ -13,10 +13,10 @@ element customer-architect {
   description-file "customer-architect.md"
 }
 
-element b9-founder {
+element visitor {
   type "archimate:businessactor"
-  displayName "B9 founder"
-  description-file "b9-founder.md"
+  displayName "Visitor"
+  description-file "visitor.md"
 }
 
 relationship b9-founder-assignment-develop-a-feature {
@@ -103,38 +103,33 @@ relationship customer-architect-uses-viewer {
   type "c4:uses"
 }
 
-initiative customers-download-and-shop {
-  relationship customer-architect-uses-account-page {
-    source customer-architect
-    target account-page
-    type "c4:uses"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship customer-architect-uses-account-page {
+  source customer-architect
+  target account-page
+  type "c4:uses"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  relationship customer-architect-uses-checkout-page {
-    source customer-architect
-    target checkout-page
-    type "c4:uses"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship customer-architect-uses-checkout-page {
+  source customer-architect
+  target checkout-page
+  type "c4:uses"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  relationship visitor-uses-account-page {
-    source visitor
-    target account-page
-    type "c4:uses"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship visitor-uses-account-page {
+  source visitor
+  target account-page
+  type "c4:uses"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
 }
 

@@ -31,6 +31,17 @@ element cloud-account {
   description-file "cloud-account.md"
 }
 
+element database {
+  type "infra:database"
+  displayName "Database"
+  description-file "database.md"
+  data-points {
+    RTA "020 Day"
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
+  }
+}
+
 element dns {
   type "infra:dns"
   displayName "DNS"
@@ -55,6 +66,17 @@ element founder-s-workstation {
   }
 }
 
+element function-runtime {
+  type "infra:runtime"
+  displayName "Function runtime"
+  description-file "function-runtime.md"
+  data-points {
+    RTA "030 Minutes"
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
+  }
+}
+
 element git-hosting {
   type "infra:gitrepo"
   displayName "Git hosting"
@@ -64,12 +86,34 @@ element git-hosting {
   }
 }
 
+element identity {
+  type "infra:identity"
+  displayName "Identity"
+  description-file "identity.md"
+  data-points {
+    RTA "030 Minutes"
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
+  }
+}
+
 element key-management {
   type "infra:keymanagement"
   displayName "Key management"
   description-file "key-management.md"
   data-points {
     RTA "030 Minutes"
+  }
+}
+
+element object-storage {
+  type "infra:objectstorage"
+  displayName "Object storage"
+  description-file "object-storage.md"
+  data-points {
+    RTA "030 Minutes"
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
 }
 
@@ -193,174 +237,113 @@ relationship team-server-realization-shared-kernel {
   }
 }
 
-initiative customers-download-and-shop {
-  element database {
-    type "infra:database"
-    displayName "Database"
-    description-file "database.md"
-    data-points {
-      RTA "020 Day"
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship identity-realization-account-page {
+  source identity
+  target account-page
+  type "c4:realization"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  element function-runtime {
-    type "infra:runtime"
-    displayName "Function runtime"
-    description-file "function-runtime.md"
-    data-points {
-      RTA "030 Minutes"
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship static-hosting-realization-download-page {
+  source static-hosting
+  target download-page
+  type "c4:realization"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  element identity {
-    type "infra:identity"
-    displayName "Identity"
-    description-file "identity.md"
-    data-points {
-      RTA "030 Minutes"
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship static-hosting-realization-checkout-page {
+  source static-hosting
+  target checkout-page
+  type "c4:realization"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  element object-storage {
-    type "infra:objectstorage"
-    displayName "Object storage"
-    description-file "object-storage.md"
-    data-points {
-      RTA "030 Minutes"
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship function-runtime-realization-order-service {
+  source function-runtime
+  target order-service
+  type "c4:realization"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  relationship identity-realization-account-page {
-    source identity
-    target account-page
-    type "c4:realization"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship database-realization-order-store {
+  source database
+  target order-store
+  type "c4:realization"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  relationship static-hosting-realization-download-page {
-    source static-hosting
-    target download-page
-    type "c4:realization"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship database-realization-licence-store {
+  source database
+  target licence-store
+  type "c4:realization"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  relationship static-hosting-realization-checkout-page {
-    source static-hosting
-    target checkout-page
-    type "c4:realization"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship object-storage-realization-download-store {
+  source object-storage
+  target download-store
+  type "c4:realization"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  relationship function-runtime-realization-order-service {
-    source function-runtime
-    target order-service
-    type "c4:realization"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship cloud-account-hosts-identity {
+  source cloud-account
+  target identity
+  type "infra:hosts"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  relationship database-realization-order-store {
-    source database
-    target order-store
-    type "c4:realization"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship cloud-account-hosts-function-runtime {
+  source cloud-account
+  target function-runtime
+  type "infra:hosts"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  relationship database-realization-licence-store {
-    source database
-    target licence-store
-    type "c4:realization"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship cloud-account-hosts-database {
+  source cloud-account
+  target database
+  type "infra:hosts"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  relationship object-storage-realization-download-store {
-    source object-storage
-    target download-store
-    type "c4:realization"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
-  }
-
-  relationship cloud-account-hosts-identity {
-    source cloud-account
-    target identity
-    type "infra:hosts"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
-  }
-
-  relationship cloud-account-hosts-function-runtime {
-    source cloud-account
-    target function-runtime
-    type "infra:hosts"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
-  }
-
-  relationship cloud-account-hosts-database {
-    source cloud-account
-    target database
-    type "infra:hosts"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
-  }
-
-  relationship cloud-account-hosts-object-storage {
-    source cloud-account
-    target object-storage
-    type "infra:hosts"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship cloud-account-hosts-object-storage {
+  source cloud-account
+  target object-storage
+  type "infra:hosts"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
 }
 

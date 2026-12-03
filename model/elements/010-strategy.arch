@@ -19,12 +19,10 @@ element release-and-packaging {
   type "archimate:capability"
   displayName "Release and packaging"
   description-file "release-and-packaging.md"
-  initiative customers-download-and-shop {
-    view "release-and-packaging-full"
-    data-points {
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+  view "release-and-packaging-full"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
 }
 

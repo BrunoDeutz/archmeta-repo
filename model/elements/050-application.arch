@@ -1,10 +1,20 @@
 displayName "Application"
 description "The application services and the data they handle."
 
-element source-control {
+element account-and-sign-in {
   type "archimate:applicationservice"
-  displayName "Source control"
-  description-file "source-control.md"
+  displayName "Account and sign-in"
+  description-file "account-and-sign-in.md"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
+  }
+}
+
+element architecture-repository {
+  type "archimate:dataobject"
+  displayName "Architecture repository"
+  description-file "architecture-repository.md"
 }
 
 element build-and-release {
@@ -13,10 +23,50 @@ element build-and-release {
   description-file "build-and-release.md"
 }
 
-element site-publishing {
+element checkout {
   type "archimate:applicationservice"
-  displayName "Site publishing"
-  description-file "site-publishing.md"
+  displayName "Checkout"
+  description-file "checkout.md"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
+  }
+}
+
+element customer-record {
+  type "archimate:dataobject"
+  displayName "Customer record"
+  description-file "customer-record.md"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
+  }
+}
+
+element invoice-record {
+  type "archimate:dataobject"
+  displayName "Invoice record"
+  description-file "invoice-record.md"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
+  }
+}
+
+element invoicing {
+  type "archimate:applicationservice"
+  displayName "Invoicing"
+  description-file "invoicing.md"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
+  }
+}
+
+element licence-file {
+  type "archimate:dataobject"
+  displayName "Licence file"
+  description-file "licence-file.md"
 }
 
 element licence-issuing {
@@ -37,16 +87,14 @@ element model-authoring {
   description-file "model-authoring.md"
 }
 
-element site-generation {
-  type "archimate:applicationservice"
-  displayName "Site generation"
-  description-file "site-generation.md"
-}
-
-element licence-file {
+element order-record {
   type "archimate:dataobject"
-  displayName "Licence file"
-  description-file "licence-file.md"
+  displayName "Order record"
+  description-file "order-record.md"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
+  }
 }
 
 element release-package {
@@ -55,10 +103,32 @@ element release-package {
   description-file "release-package.md"
 }
 
-element architecture-repository {
-  type "archimate:dataobject"
-  displayName "Architecture repository"
-  description-file "architecture-repository.md"
+element site-generation {
+  type "archimate:applicationservice"
+  displayName "Site generation"
+  description-file "site-generation.md"
+}
+
+element site-publishing {
+  type "archimate:applicationservice"
+  displayName "Site publishing"
+  description-file "site-publishing.md"
+}
+
+element software-download {
+  type "archimate:applicationservice"
+  displayName "Software download"
+  description-file "software-download.md"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
+  }
+}
+
+element source-control {
+  type "archimate:applicationservice"
+  displayName "Source control"
+  description-file "source-control.md"
 }
 
 relationship source-control-serving-develop-a-feature {
@@ -169,247 +239,153 @@ relationship repository-data-model-element-association-architecture-repository {
   type "data:association"
 }
 
-initiative customers-download-and-shop {
-  element account-and-sign-in {
-    type "archimate:applicationservice"
-    displayName "Account and sign-in"
-    description-file "account-and-sign-in.md"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship account-and-sign-in-serving-onboard-a-customer {
+  source account-and-sign-in
+  target onboard-a-customer
+  type "archimate:serving"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  element software-download {
-    type "archimate:applicationservice"
-    displayName "Software download"
-    description-file "software-download.md"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship software-download-serving-onboard-a-customer {
+  source software-download
+  target onboard-a-customer
+  type "archimate:serving"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  element checkout {
-    type "archimate:applicationservice"
-    displayName "Checkout"
-    description-file "checkout.md"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship checkout-serving-sell-a-licence {
+  source checkout
+  target sell-a-licence
+  type "archimate:serving"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  element invoicing {
-    type "archimate:applicationservice"
-    displayName "Invoicing"
-    description-file "invoicing.md"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship licence-issuing-serving-sell-a-licence {
+  source licence-issuing
+  target sell-a-licence
+  type "archimate:serving"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  element customer-record {
-    type "archimate:dataobject"
-    displayName "Customer record"
-    description-file "customer-record.md"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship invoicing-serving-issue-the-invoice {
+  source invoicing
+  target issue-the-invoice
+  type "archimate:serving"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  element order-record {
-    type "archimate:dataobject"
-    displayName "Order record"
-    description-file "order-record.md"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship customer-record-realization-customer {
+  source customer-record
+  target customer
+  type "archimate:realization"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  element invoice-record {
-    type "archimate:dataobject"
-    displayName "Invoice record"
-    description-file "invoice-record.md"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship order-record-realization-order {
+  source order-record
+  target order
+  type "archimate:realization"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  relationship account-and-sign-in-serving-onboard-a-customer {
-    source account-and-sign-in
-    target onboard-a-customer
-    type "archimate:serving"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship invoice-record-realization-invoice {
+  source invoice-record
+  target invoice
+  type "archimate:realization"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  relationship software-download-serving-onboard-a-customer {
-    source software-download
-    target onboard-a-customer
-    type "archimate:serving"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship account-and-sign-in-access-customer-record {
+  source account-and-sign-in
+  target customer-record
+  type "archimate:access"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  relationship checkout-serving-sell-a-licence {
-    source checkout
-    target sell-a-licence
-    type "archimate:serving"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship checkout-access-order-record {
+  source checkout
+  target order-record
+  type "archimate:access"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  relationship licence-issuing-serving-sell-a-licence {
-    source licence-issuing
-    target sell-a-licence
-    type "archimate:serving"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship invoicing-access-invoice-record {
+  source invoicing
+  target invoice-record
+  type "archimate:access"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  relationship invoicing-serving-issue-the-invoice {
-    source invoicing
-    target issue-the-invoice
-    type "archimate:serving"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship website-data-release-association-release-package {
+  source website-data.release
+  target release-package
+  type "data:association"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  relationship customer-record-realization-customer {
-    source customer-record
-    target customer
-    type "archimate:realization"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship website-data-customer-account-association-customer-record {
+  source website-data.customer-account
+  target customer-record
+  type "data:association"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  relationship order-record-realization-order {
-    source order-record
-    target order
-    type "archimate:realization"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship website-data-order-association-order-record {
+  source website-data.order
+  target order-record
+  type "data:association"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  relationship invoice-record-realization-invoice {
-    source invoice-record
-    target invoice
-    type "archimate:realization"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
-  }
-
-  relationship account-and-sign-in-access-customer-record {
-    source account-and-sign-in
-    target customer-record
-    type "archimate:access"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
-  }
-
-  relationship checkout-access-order-record {
-    source checkout
-    target order-record
-    type "archimate:access"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
-  }
-
-  relationship invoicing-access-invoice-record {
-    source invoicing
-    target invoice-record
-    type "archimate:access"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
-  }
-
-  relationship website-data-release-association-release-package {
-    source website-data.release
-    target release-package
-    type "data:association"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
-  }
-
-  relationship website-data-customer-account-association-customer-record {
-    source website-data.customer-account
-    target customer-record
-    type "data:association"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
-  }
-
-  relationship website-data-order-association-order-record {
-    source website-data.order
-    target order-record
-    type "data:association"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
-  }
-
-  relationship website-data-invoice-association-invoice-record {
-    source website-data.invoice
-    target invoice-record
-    type "data:association"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship website-data-invoice-association-invoice-record {
+  source website-data.invoice
+  target invoice-record
+  type "data:association"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
 }
 

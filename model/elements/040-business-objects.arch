@@ -13,6 +13,26 @@ element architecture-view {
   description-file "architecture-view.md"
 }
 
+element customer {
+  type "archimate:businessactor"
+  displayName "Customer"
+  description-file "customer.md"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
+  }
+}
+
+element invoice {
+  type "archimate:businessobject"
+  displayName "Invoice"
+  description-file "invoice.md"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
+  }
+}
+
 element licence {
   type "archimate:businessobject"
   displayName "Licence"
@@ -29,6 +49,16 @@ element model-relationship {
   type "archimate:businessobject"
   displayName "Model relationship"
   description-file "model-relationship.md"
+}
+
+element order {
+  type "archimate:businessobject"
+  displayName "Order"
+  description-file "order.md"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
+  }
 }
 
 element release {
@@ -115,70 +145,32 @@ relationship repository-data-change-project-association-architecture-project {
   type "data:association"
 }
 
-initiative customers-download-and-shop {
-  element customer {
-    type "archimate:businessactor"
-    displayName "Customer"
-    description-file "customer.md"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship customer-association-order {
+  source customer
+  target order
+  type "archimate:association"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  element invoice {
-    type "archimate:businessobject"
-    displayName "Invoice"
-    description-file "invoice.md"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship order-association-invoice {
+  source order
+  target invoice
+  type "archimate:association"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
+}
 
-  element order {
-    type "archimate:businessobject"
-    displayName "Order"
-    description-file "order.md"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
-  }
-
-  relationship customer-association-order {
-    source customer
-    target order
-    type "archimate:association"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
-  }
-
-  relationship order-association-invoice {
-    source order
-    target invoice
-    type "archimate:association"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
-  }
-
-  relationship order-association-licence {
-    source order
-    target licence
-    type "archimate:association"
-    data-points {
-      lifecycle "future"
-      initiative "customers-download-and-shop"
-      initiative-date "2027-03-01"
-    }
+relationship order-association-licence {
+  source order
+  target licence
+  type "archimate:association"
+  data-points {
+    initiative "customers-download-and-shop"
+    initiative-date "2027-03-01"
   }
 }
