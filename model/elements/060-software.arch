@@ -43,6 +43,9 @@ element kernel {
   type "c4:container"
   displayName "Kernel"
   description-file "kernel.md"
+  data-points {
+    Git-source "kernel"
+  }
 }
 
 element licence-signer {
@@ -85,6 +88,9 @@ element viewer {
   type "c4:container"
   displayName "Viewer"
   description-file "viewer.md"
+  data-points {
+    Git-source "viewer"
+  }
 }
 
 relationship source-repository-realization-source-control {
